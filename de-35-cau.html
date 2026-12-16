@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bộ Đề 35 Câu Trắc Nghiệm CTDL & GT (Python)</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --ok: #16a34a;
+    --ok-soft: #f0fdf4;
+    --err: #dc2626;
+    --err-soft: #fef2f2;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  h1 { font-size: 1.12rem; margin: 0; }
+  .nav-links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .nav-link {
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: var(--primary);
+    background: var(--primary-soft);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.88rem;
+  }
+  .pill {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .pill.ok { color: var(--ok); background: var(--ok-soft); border-color: #bbf7d0; }
+  .pill.err { color: var(--err); background: var(--err-soft); border-color: #fecaca; }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.15s;
+  }
+  .btn:hover { border-color: var(--primary); }
+  .btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn.danger { color: var(--err); border-color: #fecaca; }
+  .btn.danger:hover { background: var(--err-soft); }
+  main { padding: 18px 16px 60px; }
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.03);
+  }
+  .q-num {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .q-title { font-weight: 600; margin-bottom: 10px; }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 12px 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    margin: 10px 0 12px;
+  }
+  .options { display: grid; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.94rem;
+    color: var(--text);
+    transition: 0.15s;
+  }
+  .opt:hover { border-color: var(--primary); background: #f8fafc; }
+  .opt-key {
+    font-weight: 700;
+    min-width: 24px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    background: var(--bg);
+    font-size: 0.82rem;
+  }
+  .opt.correct { border-color: var(--ok); background: var(--ok-soft); }
+  .opt.correct .opt-key { background: var(--ok); color: #fff; }
+  .opt.wrong { border-color: var(--err); background: var(--err-soft); }
+  .opt.wrong .opt-key { background: var(--err); color: #fff; }
+  .feedback {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-soft); border: 1px solid #bbf7d0; color: #14532d; }
+  .feedback.err { background: var(--err-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+  .empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    background: #fff;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top-row">
+      <h1>Bộ Đề 35 Câu Trắc Nghiệm CTDL &amp; GT (Python)</h1>
+      <div class="stats">
+        <span class="pill" id="stat-done">Đã làm: 0/35</span>
+        <span class="pill ok" id="stat-ok">Đúng: 0</span>
+        <span class="pill err" id="stat-err">Sai: 0</span>
+        <button class="btn danger" id="btn-reset">Làm lại tất cả</button>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link" href="./index.html">← Sang Bộ 175 Câu (Buổi 1–13)</a>
+    </div>
+    <div class="filters">
+      <button class="btn active" data-status="all">Tất cả (35)</button>
+      <button class="btn" data-status="todo">Chưa làm</button>
+      <button class="btn" data-status="wrong">Chỉ câu làm sai</button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="app"></main>
+
+<script>
+const QUESTIONS = [{"id":"Q1","num":1,"options":[{"key":"A","text":"List năm đơn giá khác nhau"},{"key":"B","text":"List sáu đơn, max nằm ở giữa"},{"key":"C","text":"List chỉ có một đơn"},{"key":"D","text":"List bốn đơn giá xen kẽ nhau"}],"answer":"C","explain":"Trường hợp biên (edge case) là các đầu vào đặc biệt hoặc cực đoan như danh sách rỗng hoặc danh sách chỉ có 1 phần tử.","prompt":"Hàm `max_order(orders)` trả về giá trị đơn lớn nhất. Đầu vào nào là trường hợp biên?","code":""},{"id":"Q2","num":2,"options":[{"key":"A","text":"[1, 2, 3]"},{"key":"B","text":"[1, 2, 3, 4, 5]"},{"key":"C","text":"[5, 4, 3]"},{"key":"D","text":"[3, 4, 5]"}],"answer":"D","explain":"Deque có kích thước tối đa là 3 (`maxlen=3`). Khi thêm 4 và 5 vào bên phải, các phần tử cũ nhất ở bên trái (1 và 2) tự động bị đẩy ra, giữ lại [3, 4, 5].","prompt":"Lưu 3 trang xem gần nhất bằng deque: Đoạn mã in ra gì?","code":"from collections import deque\nd = deque(maxlen=3)\nfor x in [1, 2, 3, 4, 5]:\n    d.append(x)\nprint(list(d))"},{"id":"Q3","num":3,"options":[{"key":"A","text":"O(1) < O(log n) < O(n) < O(n²)"},{"key":"B","text":"O(1) < O(n) < O(log n) < O(n²)"},{"key":"C","text":"O(log n) < O(1) < O(n) < O(n²)"},{"key":"D","text":"O(1) < O(log n) < O(n²) < O(n)"}],"answer":"A","explain":"Tốc độ tăng trưởng từ chậm nhất (tốt nhất) đến nhanh nhất (tệ nhất): Hằng số O(1) < Logarit O(log n) < Tuyến tính O(n) < Bậc hai O(n²).","prompt":"Thứ tự tăng dần đúng của các lớp độ phức tạp là:","code":""},{"id":"Q4","num":4,"options":[{"key":"A","text":"O(1)"},{"key":"B","text":"O(n)"},{"key":"C","text":"O(log n)"},{"key":"D","text":"O(n²)"}],"answer":"B","explain":"Deque trong Python được cài đặt dưới dạng danh sách liên kết đôi các khối (doubly linked list of blocks). Truy cập hai đầu mất O(1), nhưng truy cập phần tử ở giữa mất O(n).","prompt":"Truy cập `d[i]` với i ở giữa một deque dài n có độ phức tạp:","code":""},{"id":"Q5","num":5,"options":[{"key":"A","text":"Toàn bộ call stack"},{"key":"B","text":"Một biến chung cho mọi lời gọi"},{"key":"C","text":"Một ô trong list toàn cục"},{"key":"D","text":"Một khung (frame) riêng"}],"answer":"D","explain":"Mỗi lần hàm được gọi, một stack frame (khung ngăn xếp) mới được đẩy vào call stack để lưu biến cục bộ, tham số và địa chỉ trả về.","prompt":"Mỗi lời gọi hàm đang chạy chiếm gì trên call stack?","code":""},{"id":"Q6","num":6,"options":[{"key":"A","text":"Thêm trước `head`, lấy ở `tail`"},{"key":"B","text":"Thêm sau `tail`, lấy ở `head`"},{"key":"C","text":"Thêm sau `tail`, lấy ở `tail`"},{"key":"D","text":"Thêm trước `head`, lấy ở `head`"}],"answer":"B","explain":"Với danh sách liên kết đơn có con trỏ `head` và `tail`, thêm vào cuối (`tail.next`) và xóa ở đầu (`head = head.next`) đều thực hiện trong thời gian O(1).","prompt":"Trong `LinkedQueue`, `enqueue` và `dequeue` làm việc ở đâu để đều O(1)?","code":""},{"id":"Q7","num":7,"options":[{"key":"A","text":"Bỏ qua các test có tên chứa chữ rong khi chạy"},{"key":"B","text":"Chạy mọi test rồi dừng lại ở test lỗi đầu tiên"},{"key":"C","text":"Chỉ chạy các test nằm trong tệp tên là rong.py"},{"key":"D","text":"Chỉ chạy các test có tên khớp với rong"}],"answer":"D","explain":"Cờ `-k <expression>` trong pytest dùng để lọc và chỉ thực thi các hàm/lớp kiểm thử có tên khớp với biểu thức/chuỗi được chỉ định.","prompt":"Lệnh `pytest -q -k rong` làm gì?","code":""},{"id":"Q8","num":8,"options":[{"key":"A","text":"Đầu ra"},{"key":"B","text":"Đầu vào"},{"key":"C","text":"Bước xử lý"},{"key":"D","text":"Điều kiện lặp"}],"answer":"A","explain":"Kết quả mà thuật toán trả về sau khi kết thúc quá trình xử lý chính là Đầu ra (Output).","prompt":"Thuật toán tìm mã học viên trong danh sách, trả về vị trí hoặc -1. Giá trị vị trí hoặc -1 là thành phần nào của thuật toán?","code":""},{"id":"Q9","num":9,"options":[{"key":"A","text":"Tính đúng đắn"},{"key":"B","text":"Tính tổng quát"},{"key":"C","text":"Tính dừng"},{"key":"D","text":"Tính hiệu quả"}],"answer":"C","explain":"Tính dừng (Finiteness) đảm bảo thuật toán không rơi vào vòng lặp vô hạn mà phải kết thúc sau một số hữu hạn bước.","prompt":"Tính chất yêu cầu thuật toán phải kết thúc sau hữu hạn bước gọi là gì?","code":""},{"id":"Q10","num":10,"options":[{"key":"A","text":"Số phần tử list đang thực sự chứa"},{"key":"B","text":"Số lần list đã được mở rộng"},{"key":"C","text":"Số phần tử tối đa list được phép có"},{"key":"D","text":"Số ô đã cấp phát sẵn trong vùng nhớ"}],"answer":"D","explain":"Capacity (dung lượng) là tổng số ô nhớ đã được cấp phát trước cho mảng động để chứa các phần tử (luôn >= size/len hiện tại).","prompt":"Trong mô hình mảng động của Python list, capacity là gì?","code":""},{"id":"Q11","num":11,"options":[{"key":"A","text":"Để nối `prev.next` sang node sau node bị xoá"},{"key":"B","text":"Để quay ngược về head khi không tìm thấy giá trị"},{"key":"C","text":"Để đếm vị trí của node cần xoá"},{"key":"D","text":"Để giải phóng bộ nhớ của node bị xoá"}],"answer":"A","explain":"Trong danh sách liên kết đơn, một node không thể tự truy cập node đứng trước nó, nên cần biến `prev` để cập nhật liên kết `prev.next = curr.next`.","prompt":"Khi `remove(value)` duyệt tìm node cần xoá, vì sao phải giữ thêm biến `prev`?","code":""},{"id":"Q12","num":12,"options":[{"key":"A","text":"`count_vip([\"vip\", \"thuong\"]) == 1`"},{"key":"B","text":"`count_vip([]) == 0`"},{"key":"C","text":"`count_vip([\"thuong\", \"vip\"]) == 1`"},{"key":"D","text":"`count_vip([\"thuong\"]) == 0`"}],"answer":"A","explain":"Vòng lặp chạy từ `i = 1` nên bỏ qua phần tử đầu tiên ở chỉ số 0 (`levels[0]`). Test case có `\"vip\"` ở vị trí đầu tiên sẽ trả về 0 thay vì 1, giúp phát hiện lỗi.","prompt":"Cho hàm đếm học viên VIP: Phép assert nào phát hiện lỗi của hàm?","code":"def count_vip(levels):\n    total = 0\n    for i in range(1, len(levels)):\n        if levels[i] == \"vip\":\n            total += 1\n    return total"},{"id":"Q13","num":13,"options":[{"key":"A","text":"O(n²)"},{"key":"B","text":"O(n)"},{"key":"C","text":"O(log n)"},{"key":"D","text":"O(n log n)"}],"answer":"B","explain":"Hai vòng lặp chạy tuần tự (không lồng nhau), mỗi vòng duyệt qua n phần tử nên độ phức tạp là O(n) + O(n) = O(n).","prompt":"Với n là số phần tử của prices, độ phức tạp thời gian của đoạn mã: là:","code":"for p in prices:\n    total += p\nfor p in prices:\n    if p > total / len(prices):\n        count += 1"},{"id":"Q14","num":14,"options":[{"key":"A","text":"2"},{"key":"B","text":"4"},{"key":"C","text":"1"},{"key":"D","text":"3"}],"answer":"D","explain":"Vòng lặp tăng `steps` lên 1 ở \"S1\", lên 2 ở \"S4\", và lên 3 ở \"S7\" rồi gặp lệnh `break` thoát khỏi vòng lặp. Giá trị in ra là 3.","prompt":"Cho đoạn mã: Đoạn mã in ra gì?","code":"steps = 0\nfor code in [\"S1\", \"S4\", \"S7\", \"S9\"]:\n    steps += 1\n    if code == \"S7\":\n        break\nprint(steps)"},{"id":"Q15","num":15,"options":[{"key":"A","text":"O(n²) và O(n²)"},{"key":"B","text":"O(n²) và O(1)"},{"key":"C","text":"O(n) và O(1)"},{"key":"D","text":"O(n²) và O(n)"}],"answer":"B","explain":"Hai vòng lặp lồng nhau duyệt qua các cặp tốn thời gian O(n²). Chỉ sử dụng thêm một biến đếm đơn lẻ nên bộ nhớ phụ là O(1).","prompt":"Hàm đếm số cặp đơn cùng giá dùng hai vòng lặp lồng nhau và một biến đếm. Thời gian và bộ nhớ phụ lần lượt là:","code":""},{"id":"Q16","num":16,"options":[{"key":"A","text":"Gán `head.next = None` và giảm kích thước"},{"key":"B","text":"Đi tới node cuối rồi gỡ node đó"},{"key":"C","text":"Gán `head = head.next` và giảm kích thước"},{"key":"D","text":"Gán `head = None` và giảm kích thước"}],"answer":"C","explain":"Đỉnh của `LinkedStack` nằm ở `head`. Khi lấy phần tử ra, ta dời con trỏ `head` sang node kế tiếp (`head = head.next`) và giảm biến đếm kích thước đi 1.","prompt":"Trong `pop()` của `LinkedStack`, sau khi lưu `value = self.head.value` cần làm gì tiếp?","code":""},{"id":"Q17","num":17,"options":[{"key":"A","text":"True DH2"},{"key":"B","text":"True DH3"},{"key":"C","text":"False DH2"},{"key":"D","text":"DH3 DH2"}],"answer":"A","explain":"Phương thức `remove(\"DH3\")` tìm thấy và xóa thành công phần tử cuối nên trả về `True`, đồng thời cập nhật lại `tail` trỏ về phần tử trước đó là `\"DH2\"`.","prompt":"Cho đoạn mã dùng `LinkedList`: Đoạn mã in ra gì?","code":"ll = LinkedList()\nfor x in [\"DH1\", \"DH2\", \"DH3\"]:\n    ll.add_last(x)\nprint(ll.remove(\"DH3\"), ll.tail.value)"},{"id":"Q18","num":18,"options":[{"key":"A","text":"15"},{"key":"B","text":"19"},{"key":"C","text":"13"},{"key":"D","text":"6"}],"answer":"B","explain":"Hàm tính tổng các chữ số của 4096: 6 + 9 + 0 + 4 = 19.","prompt":"Cho đoạn mã: Đoạn mã in ra gì?","code":"def digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\nprint(digit_sum(4096))"},{"id":"Q19","num":19,"options":[{"key":"A","text":"10"},{"key":"B","text":"32"},{"key":"C","text":"16"},{"key":"D","text":"64"}],"answer":"B","explain":"Hàm tính lũy thừa $2^5 = 2 \\times 2 \\times 2 \\times 2 \\times 2 = 32$.","prompt":"Cho đoạn mã: Đoạn mã in ra gì?","code":"def power(base, exp):\n    if exp == 0:\n        return 1\n    return base * power(base, exp - 1)\nprint(power(2, 5))"},{"id":"Q20","num":20,"options":[{"key":"A","text":"IndexError"},{"key":"B","text":"ngăn xếp rỗng"},{"key":"C","text":"None"},{"key":"D","text":"pop from empty list"}],"answer":"D","explain":"`ArrayStack` cài đặt dựa trên Python `list`. Lần `pop()` thứ nhất lấy ra `\"a\"`, lần `pop()` thứ hai gọi trên list rỗng sẽ ném ra ngoại lệ `IndexError: pop from empty list`.","prompt":"Cho đoạn mã dùng `ArrayStack`: Đoạn mã in ra gì?","code":"s = ArrayStack()\ns.push(\"a\")\ntry:\n    s.pop()\n    s.pop()\nexcept IndexError as e:\n    print(e)"},{"id":"Q21","num":21,"options":[{"key":"A","text":"1"},{"key":"B","text":"2"},{"key":"C","text":"5"},{"key":"D","text":"3"}],"answer":"D","explain":"Cây gọi: fib(5) -> fib(4) + fib(3). fib(4) -> fib(3) + fib(2) [1 lần]. Hai nhánh fib(3) mỗi nhánh gọi fib(2) + fib(1) [2 lần]. Tổng cộng fib(2) được gọi 1 + 2 = 3 lần.","prompt":"Trong cây đệ quy của `fib(5)` (cơ sở n <= 1, không ghi nhớ), `fib(2)` được gọi bao nhiêu lần?","code":""},{"id":"Q22","num":22,"options":[{"key":"A","text":"5 5"},{"key":"B","text":"8 15"},{"key":"C","text":"5 15"},{"key":"D","text":"5 9"}],"answer":"C","explain":"Với dãy Fibonacci bắt đầu từ fib(0)=0, fib(1)=1: fib(5) = 5. Tổng số lần gọi hàm đệ quy cho n=5 là $2 \\times fib(6) - 1 = 2 \\times 8 - 1 = 15$ lần.","prompt":"Cho đoạn mã: Đoạn mã in ra gì?","code":"calls = 0\ndef fib(n):\n    global calls\n    calls += 1\n    return n if n <= 1 else fib(n - 1) + fib(n - 2)\nprint(fib(5), calls)"},{"id":"Q23","num":23,"options":[{"key":"A","text":"1-2-3-xong"},{"key":"B","text":"3-2-1-xong"},{"key":"C","text":"3-2-1-0-xong"},{"key":"D","text":"3-2-1-"}],"answer":"B","explain":"countdown(3) -> \"3-\" + countdown(2) -> \"3-2-\" + countdown(1) -> \"3-2-1-\" + countdown(0) -> \"3-2-1-xong\".","prompt":"Cho đoạn mã: Đoạn mã in ra gì?","code":"def countdown(n):\n    if n == 0:\n        return \"xong\"\n    return str(n) + \"-\" + countdown(n - 1)\nprint(countdown(3))"},{"id":"Q24","num":24,"options":[{"key":"A","text":"Phải chép toàn bộ danh sách sang vùng nhớ mới"},{"key":"B","text":"Phải đi từ head để tìm node đứng trước tail"},{"key":"C","text":"Phải dịch mọi node sang trái một vị trí"},{"key":"D","text":"Phải đi từ tail ngược về node đầu tiên"}],"answer":"B","explain":"Danh sách liên kết đơn không có liên kết ngược từ `tail` về node liền trước, nên để cập nhật `tail` mới, bắt buộc phải duyệt từ `head` đến node áp chót mất O(n).","prompt":"Vì sao `remove_last()` trên danh sách liên kết đơn vẫn O(n) dù đã có `tail`?","code":""},{"id":"Q25","num":25,"options":[{"key":"A","text":"`f(n + 1)`"},{"key":"B","text":"`f(n - 2)`"},{"key":"C","text":"`f(n)`"},{"key":"D","text":"`f(n - 1)`"}],"answer":"D","explain":"Với mọi số nguyên dương n >= 1, việc giảm n đi 1 đơn vị sau mỗi bước (`f(n - 1)`) chắc chắn sẽ chạm mốc cơ sở `n == 0`. (Lưu ý: `f(n - 2)` sẽ vượt qua 0 nếu n lẻ).","prompt":"Hàm `f(n)` có trường hợp cơ sở `if n == 0: return 0`. Lời gọi đệ quy nào luôn tiến về cơ sở với mọi n nguyên dương?","code":""},{"id":"Q26","num":26,"options":[{"key":"A","text":"0 0"},{"key":"B","text":"7 7"},{"key":"C","text":"0 7"},{"key":"D","text":"7 0"}],"answer":"C","explain":"`grid` tạo 2 list con độc lập nên `grid[0][0]` vẫn là 0. `rows` nhân bản tham chiếu đến cùng 1 list con, nên sửa `rows[1][0] = 7` cũng làm `rows[0][0]` thành 7.","prompt":"Cho đoạn mã: Đoạn mã in ra gì?","code":"grid = [[0] * 2 for _ in range(2)]\nrows = [[0] * 2] * 2\ngrid[1][0] = 7\nrows[1][0] = 7\nprint(grid[0][0], rows[0][0])"},{"id":"Q27","num":27,"options":[{"key":"A","text":"O(n²)"},{"key":"B","text":"O(n² log n)"},{"key":"C","text":"O(n log n)"},{"key":"D","text":"O(log n)"}],"answer":"C","explain":"Vòng lặp `for` bên ngoài chạy n lần. Bên trong mỗi lần lặp, vòng `while` chia đôi `k` liên tục từ n về 1 mất O(log n) bước. Tổng cộng là O(n log n).","prompt":"Với n là số đơn trong orders, độ phức tạp thời gian của đoạn mã: là:","code":"for order in orders:\n    k = len(orders)\n    while k > 1:\n        k = k // 2"},{"id":"Q28","num":28,"options":[{"key":"A","text":"Số giây trung bình của một lần chạy"},{"key":"B","text":"Số mili giây của lần chạy nhanh nhất"},{"key":"C","text":"Số bước thực hiện của cả 100 lần"},{"key":"D","text":"Tổng số giây của cả 100 lần chạy"}],"answer":"D","explain":"Hàm `timeit.timeit()` thực thi câu lệnh `stmt` đúng `number` lần và trả về tổng thời gian thực thi tính bằng giây (float).","prompt":"Giá trị trả về của `timeit.timeit(stmt, number=100)` là:","code":""},{"id":"Q29","num":29,"options":[{"key":"A","text":"3, không hợp lệ"},{"key":"B","text":"2, hợp lệ"},{"key":"C","text":"1, hợp lệ"},{"key":"D","text":"2, không hợp lệ"}],"answer":"D","explain":"Đẩy `(` (size=1) -> đẩy `[` (size=2, đạt cực đại) -> gặp `]` pop `[` (size=1) -> gặp `)` pop `(` (size=0) -> gặp `{` đẩy `{` (size=1). Kết thúc chuỗi stack còn `{` nên không hợp lệ. Max size = 2.","prompt":"Kiểm tra chuỗi `([]){` bằng ngăn xếp. Số phần tử nhiều nhất từng có trong ngăn xếp và kết luận lần lượt là:","code":""},{"id":"Q30","num":30,"options":[{"key":"A","text":"Thời gian còn O(n), stack vẫn O(n)"},{"key":"B","text":"Thời gian vẫn O(n²), stack còn O(1)"},{"key":"C","text":"Thời gian còn O(n), stack còn O(1)"},{"key":"D","text":"Thời gian vẫn O(n²), stack vẫn O(n)"}],"answer":"A","explain":"Bỏ cắt lát `items[1:]` giúp tránh sao chép mảng O(n) ở mỗi bước nên tổng thời gian giảm từ O(n²) xuống O(n). Tuy nhiên độ sâu đệ quy vẫn là n nên call stack vẫn chiếm O(n).","prompt":"Hàm đệ quy `count_x(items, x)` đang truyền `items[1:]`. Sửa thành truyền thêm chỉ số `i` và dùng chung list gốc. Với list n phần tử, thời gian và bộ nhớ call stack thay đổi thế nào?","code":""},{"id":"Q31","num":31,"options":[{"key":"A","text":"1, 2, 3, 4"},{"key":"B","text":"3, 1, 2, 4"},{"key":"C","text":"4, 3, 2, 1"},{"key":"D","text":"2, 1, 4, 3"}],"answer":"B","explain":"Để pop 3 đầu tiên, 1 và 2 phải nằm trong stack (2 nằm trên 1). Khi pop tiếp theo, 2 bắt buộc phải ra trước 1, không thể pop 1 trước 2 được.","prompt":"Đẩy lần lượt 1, 2, 3, 4 vào ngăn xếp, được pop xen kẽ bất kỳ lúc nào. Thứ tự lấy ra nào KHÔNG thể xảy ra?","code":""},{"id":"Q32","num":32,"options":[{"key":"A","text":"Có thể tốn O(n) nếu đúng lúc phải mở rộng"},{"key":"B","text":"Luôn tốn O(1) trong mọi trường hợp"},{"key":"C","text":"Luôn tốn O(n) vì phải chép cả list"},{"key":"D","text":"Luôn tốn O(log n) do capacity tăng gấp đôi"}],"answer":"A","explain":"Chi phí trung bình (amortized) của `append` là O(1), nhưng ở một lần gọi đơn lẻ đúng thời điểm hết dung lượng (capacity), Python phải cấp phát vùng nhớ mới và sao chép n phần tử nên tốn O(n).","prompt":"Phát biểu nào đúng về chi phí của một lần append đơn lẻ trên Python list?","code":""},{"id":"Q33","num":33,"options":[{"key":"A","text":"Với mọi n, O(n) luôn cần ít bước hơn O(n²)"},{"key":"B","text":"Big-O cho biết chính xác số giây mỗi lần chạy"},{"key":"C","text":"Hai thuật toán chạy như nhau khi n lớn hơn 1000"},{"key":"D","text":"Với n đủ lớn, O(n) cần ít bước hơn O(n²)"}],"answer":"D","explain":"Ký hiệu Big-O mô tả tốc độ tăng trưởng tiệm cận khi kích thước dữ liệu n tiến tới vô cùng (n đủ lớn), bỏ qua các hằng số nhân.","prompt":"Phát biểu nào đúng về thuật toán O(n) và thuật toán O(n²)?","code":""},{"id":"Q34","num":34,"options":[{"key":"A","text":"3 2 1"},{"key":"B","text":"0 1 2 3"},{"key":"C","text":"1 2 3"},{"key":"D","text":"3 2 1 0"}],"answer":"C","explain":"Lệnh `show(n - 1)` gọi đệ quy trước lệnh `print`, nên hàm đi sâu xuống n=0 rồi mới in ngược từ dưới lên trên call stack: 1, 2, 3.","prompt":"Cho đoạn mã: Đoạn mã in ra gì?","code":"def show(n):\n    if n == 0:\n        return\n    show(n - 1)\n    print(n, end=\" \")\nshow(3)"},{"id":"Q35","num":35,"options":[{"key":"A","text":"F.F"},{"key":"B","text":"..."},{"key":"C","text":".F."},{"key":"D","text":".FF"}],"answer":"C","explain":"`test_a` đúng (`.`), `test_b` sai vì `[1, 2][-1]` bằng 2 chứ không phải 1 (`F`), `test_c` đúng (`.`). Kết quả là `.F.`.","prompt":"Tệp test_mau.py có nội dung: Chạy `pytest -q test_mau.py`, dòng ký hiệu kết quả là:","code":"def test_a(): assert sum([]) == 0\ndef test_b(): assert [1, 2][-1] == 1\ndef test_c(): assert \"ab\"[::-1] == \"ba\""}];
+const STORAGE_KEY = 'it301_de35_state_v1';
+let userAnswers = {};
+try { userAnswers = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+let filterStatus = 'all';
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(userAnswers)); } catch {}
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function updateStats() {
+  let done = 0, ok = 0, err = 0;
+  for (const q of QUESTIONS) {
+    const a = userAnswers[q.id];
+    if (a) {
+      done++;
+      if (a === q.answer) ok++; else err++;
+    }
+  }
+  document.getElementById('stat-done').textContent = `Đã làm: ${done}/${QUESTIONS.length}`;
+  document.getElementById('stat-ok').textContent = `Đúng: ${ok}`;
+  document.getElementById('stat-err').textContent = `Sai: ${err}`;
+}
+
+function render() {
+  updateStats();
+  const app = document.getElementById('app');
+  const list = QUESTIONS.filter(q => {
+    const picked = userAnswers[q.id];
+    if (filterStatus === 'todo' && picked) return false;
+    if (filterStatus === 'wrong' && (!picked || picked === q.answer)) return false;
+    return true;
+  });
+
+  if (!list.length) {
+    app.innerHTML = '<div class="empty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>';
+    return;
+  }
+
+  app.innerHTML = list.map(q => {
+    const picked = userAnswers[q.id];
+    const isAnswered = Boolean(picked);
+    const isCorrect = picked === q.answer;
+    const optsHtml = q.options.map(o => {
+      let cls = 'opt';
+      if (isAnswered) {
+        if (o.key === q.answer) cls += ' correct';
+        else if (o.key === picked) cls += ' wrong';
+      }
+      return `<button class="${cls}" data-qid="${q.id}" data-opt="${o.key}">
+        <span class="opt-key">${o.key}</span>
+        <span>${esc(o.text)}</span>
+      </button>`;
+    }).join('');
+
+    const fbClass = isAnswered ? (isCorrect ? 'feedback show ok' : 'feedback show err') : 'feedback';
+    const fbTitle = isAnswered
+      ? (isCorrect ? 'Chính xác!' : `Chưa đúng — Đáp án đúng là ${q.answer}.`)
+      : '';
+    const fbHtml = isAnswered
+      ? `<strong>${fbTitle}</strong>${q.explain ? ' ' + esc(q.explain) : ''}`
+      : '';
+
+    return `<article class="q-card">
+      <span class="q-num">Câu ${q.num}</span>
+      <div class="q-title">${esc(q.prompt)}</div>
+      ${q.code ? `<pre><code>${esc(q.code)}</code></pre>` : ''}
+      <div class="options">${optsHtml}</div>
+      <div class="${fbClass}">${fbHtml}</div>
+    </article>`;
+  }).join('');
+}
+
+document.getElementById('app').addEventListener('click', e => {
+  const btn = e.target.closest('button.opt');
+  if (!btn) return;
+  userAnswers[btn.dataset.qid] = btn.dataset.opt;
+  saveState();
+  render();
+});
+
+document.querySelectorAll('[data-status]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterStatus = btn.dataset.status;
+    document.querySelectorAll('[data-status]').forEach(b => b.classList.toggle('active', b === btn));
+    render();
+  });
+});
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  if (confirm('Xóa toàn bộ đáp án đã chọn để làm lại từ đầu?')) {
+    userAnswers = {};
+    saveState();
+    render();
+  }
+});
+
+render();
+</script>
+</body>
+</html>
