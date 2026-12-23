@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ôn Thi Cuối Kỳ: English Phonetics &amp; Phonology</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --teal: #0f766e;
+    --teal-soft: #f0fdfa;
+    --teal-border: #99f6e4;
+    --ok: #15803d;
+    --ok-soft: #f0fdf4;
+    --ok-border: #bbf7d0;
+    --warn: #b45309;
+    --warn-soft: #fffbeb;
+    --warn-border: #fde68a;
+    --danger: #b91c1c;
+    --danger-soft: #fef2f2;
+    --danger-border: #fecaca;
+    --ipa-bg: #eef2ff;
+    --ipa-text: #1e3a8a;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+    --font-size: 15px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #263248;
+    --primary: #60a5fa;
+    --primary-soft: rgba(59, 130, 246, 0.14);
+    --primary-border: rgba(96, 165, 250, 0.35);
+    --teal: #2dd4bf;
+    --teal-soft: rgba(20, 184, 166, 0.14);
+    --teal-border: rgba(45, 212, 191, 0.3);
+    --ok: #4ade80;
+    --ok-soft: rgba(34, 197, 94, 0.14);
+    --ok-border: rgba(74, 222, 128, 0.3);
+    --warn: #fbbf24;
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --warn-border: rgba(251, 191, 36, 0.32);
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.14);
+    --danger-border: rgba(248, 113, 113, 0.32);
+    --ipa-bg: rgba(99, 102, 241, 0.2);
+    --ipa-text: #c7d2fe;
+    --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: var(--font-size); }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.62;
+  }
+
+  /* IPA Typography */
+  .ipa, code {
+    font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", "Lucida Sans Unicode", "Segoe UI", Arial, sans-serif;
+    background: var(--ipa-bg);
+    color: var(--ipa-text);
+    padding: 0.1em 0.36em;
+    border-radius: 5px;
+    font-size: 0.94em;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .ipa-wrap { white-space: normal; }
+
+  /* Sticky Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #2563eb, #0f766e);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.25;
+  }
+  .brand small {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .search-box {
+    position: relative;
+  }
+  .search-box input {
+    width: 210px;
+    padding: 6px 28px 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 0.86rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-box input:focus { border-color: var(--primary); }
+  .search-clear {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+    display: none;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Tabs Row */
+  .tabs-bar {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { border-color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Main Layout */
+  .layout {
+    max-width: 1180px;
+    margin: 18px auto 64px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+
+  /* Sidebar TOC */
+  .sidebar {
+    position: sticky;
+    top: 112px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+  }
+  .toc-title {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .toc-group {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 10px 0 4px;
+  }
+  .toc a {
+    display: block;
+    padding: 5px 8px;
+    border-radius: 7px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.84rem;
+    line-height: 1.35;
+    transition: background 0.12s;
+  }
+  .toc a:hover {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  /* Content */
+  .content { min-width: 0; }
+  .doc-banner {
+    background: linear-gradient(135deg, #1e3a8a, #0f766e);
+    color: #fff;
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .doc-banner h2 { margin: 0 0 6px; font-size: 1.32rem; }
+  .doc-banner p { margin: 0; opacity: 0.92; font-size: 0.92rem; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .chip {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 26px 0 12px;
+  }
+  .section-divider h2 {
+    margin: 0;
+    font-size: 1.12rem;
+    color: var(--primary);
+    letter-spacing: -0.01em;
+  }
+  .part-pill {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    white-space: nowrap;
+  }
+  .part-pill.teal {
+    background: var(--teal-soft);
+    color: var(--teal);
+    border-color: var(--teal-border);
+  }
+
+  /* Collapsible Cards */
+  details.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  details.card > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 18px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    user-select: none;
+  }
+  details.card > summary::-webkit-details-marker { display: none; }
+  details.card > summary:hover { background: var(--surface-2); }
+  details.card[open] > summary {
+    border-bottom: 1px solid var(--border);
+  }
+  .chev {
+    color: var(--muted);
+    font-size: 0.85rem;
+    transition: transform 0.18s;
+    flex-shrink: 0;
+  }
+  details.card[open] .chev { transform: rotate(90deg); }
+  .card-body {
+    padding: 15px 18px 18px;
+  }
+  .card-body > :first-child { margin-top: 0; }
+  .card-body > :last-child { margin-bottom: 0; }
+
+  h3 {
+    font-size: 0.98rem;
+    margin: 16px 0 8px;
+    color: var(--text);
+  }
+  h4 {
+    font-size: 0.92rem;
+    margin: 14px 0 6px;
+    color: var(--teal);
+  }
+  ul, ol {
+    padding-left: 20px;
+    margin: 6px 0 10px;
+  }
+  li { margin-bottom: 5px; }
+
+  /* Callouts */
+  .callout {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 12px 0;
+    border: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .callout.ok { background: var(--ok-soft); border-color: var(--ok-border); }
+  .callout.ok .callout-title { color: var(--ok); }
+  .callout.warn { background: var(--warn-soft); border-color: var(--warn-border); }
+  .callout.warn .callout-title { color: var(--warn); }
+  .callout.info { background: var(--primary-soft); border-color: var(--primary-border); }
+  .callout.info .callout-title { color: var(--primary); }
+  .callout.danger { background: var(--danger-soft); border-color: var(--danger-border); }
+  .callout.danger .callout-title { color: var(--danger); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 10px 0 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--surface);
+  }
+  th, td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  thead th {
+    background: var(--surface-2);
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  td.c, th.c { text-align: center; }
+  .hl-cell {
+    background: var(--warn-soft);
+    font-weight: 700;
+    color: var(--warn);
+  }
+
+  /* Answer Block (Connected Speech) */
+  .ans-box {
+    border-left: 4px solid var(--primary);
+    background: var(--surface-2);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 10px 0 14px;
+  }
+  .ans-box .ans-head {
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+  }
+  .ans-quote {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 6px 0 8px;
+    font-size: 0.93rem;
+  }
+  .ans-note {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+
+  /* Dialogue & Transcription lines */
+  .transcript-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.88rem;
+    overflow-x: auto;
+  }
+  .t-line {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 8px;
+    padding: 3px 4px;
+    border-radius: 5px;
+    font-family: "Charis SIL", "Doulos SIL", "DejaVu Sans", "Segoe UI", sans-serif;
+  }
+  .t-line:nth-child(even) { background: color-mix(in srgb, var(--border) 22%, transparent); }
+  .t-num {
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-align: right;
+    padding-top: 2px;
+    user-select: none;
+  }
+  .t-hl {
+    background: var(--warn-soft);
+    border-bottom: 2px solid var(--warn);
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: 600;
+  }
+
+  /* Syllable Tree Diagram */
+  .tree-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin: 10px 0 14px;
+    text-align: center;
+    overflow-x: auto;
+  }
+  .tree-box svg { max-width: 520px; width: 100%; height: auto; }
+
+  /* Two-column quick grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 10px 0;
+  }
+  .mini-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 0.89rem;
+  }
+  .mini-card strong.head {
+    display: block;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+
+  /* Search highlight & hiding */
+  .hidden-by-tab { display: none !important; }
+  .hidden-by-search { display: none !important; }
+  mark.s-hit {
+    background: #fde047;
+    color: #111827;
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+  .no-match {
+    display: none;
+    text-align: center;
+    padding: 36px 16px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    color: var(--muted);
+  }
+
+  /* Mobile jump bar */
+  .mobile-toc {
+    display: none;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .mobile-toc a {
+    flex-shrink: 0;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .mobile-toc { display: flex; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .search-box input { width: 165px; }
+  }
+  @media print {
+    .topbar, .sidebar, .mobile-toc { display: none !important; }
+    .layout { display: block; margin: 0; padding: 0; }
+    details.card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">IPA</div>
+      <div>
+        <h1>Ôn Thi English Phonetics &amp; Phonology</h1>
+        <small>Cẩm nang Final Exam (File 3) &amp; Bài giải Connected Speech (File 2)</small>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Tìm nhanh: schwa, coda, elision..." aria-label="Tìm kiếm nội dung" />
+        <button class="search-clear" id="searchClear" title="Xóa tìm kiếm">✕</button>
+      </div>
+      <button class="btn" id="btnToggleAll" title="Thu gọn hoặc mở tất cả mục">Thu gọn tất cả</button>
+      <button class="btn" id="btnFontDown" title="Giảm cỡ chữ">A-</button>
+      <button class="btn" id="btnFontUp" title="Tăng cỡ chữ">A+</button>
+      <button class="btn" id="btnTheme" title="Đổi nền sáng/tối">🌙 Tối</button>
+    </div>
+  </div>
+  <div class="tabs-bar">
+    <button class="tab-btn active" data-view="all">📚 Xem tất cả</button>
+    <button class="tab-btn" data-view="guide">🎯 File 3: Cẩm nang Final Exam (100đ)</button>
+    <button class="tab-btn" data-view="exercise">💬 File 2: Bài giải Connected Speech (Mia &amp; Leo)</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="toc">
+      <div class="toc-title">Mục lục nhanh</div>
+      <div class="toc-group">File 3 · Cẩm nang Final Exam</div>
+      <a href="#blueprint">0. Cấu trúc đề thi (100đ)</a>
+      <a href="#p1-theory">1A. Lý thuyết Q1–15 (30đ)</a>
+      <a href="#p1-syllable-div">1B. Chia âm tiết Q16–17 (4đ)</a>
+      <a href="#p1-stress">1C. Trọng âm Q18–20 (6đ)</a>
+      <a href="#p1-tones">1D. Chọn Tone Q21–25 (10đ)</a>
+      <a href="#p2-syllable-tbl">2A. Bảng âm tiết Q26–40 (15đ)</a>
+      <a href="#p2-diacritics">2B. Diacritics Q41–55 (15đ)</a>
+      <a href="#p3-connected">3. Connected Speech (20đ)</a>
+      <div class="toc-group">File 2 · Bài giải Hội thoại</div>
+      <a href="#ex-mia-leo">Bài giải 4 câu (Mia &amp; Leo)</a>
+      <a href="#ex-transcript">Bản phiên âm 17 dòng gốc</a>
+      <a href="#ex-alt">Phương án thay thế nhanh</a>
+    </div>
+  </aside>
+
+  <main class="content">
+    <nav class="mobile-toc" aria-label="Đi tới phần">
+      <a href="#blueprint">Cấu trúc 100đ</a>
+      <a href="#p1-theory">Q1–15 Lý thuyết</a>
+      <a href="#p1-syllable-div">Q16–17 Chia âm</a>
+      <a href="#p1-stress">Q18–20 Trọng âm</a>
+      <a href="#p1-tones">Q21–25 Tone</a>
+      <a href="#p2-syllable-tbl">Q26–40 Bảng âm tiết</a>
+      <a href="#p2-diacritics">Q41–55 Diacritics</a>
+      <a href="#p3-connected">Part 3 Lý thuyết</a>
+      <a href="#ex-mia-leo">Bài giải Mia &amp; Leo</a>
+    </nav>
+
+    <div class="no-match" id="noMatch">Không tìm thấy mục nào khớp từ khóa. Hãy thử từ khóa ngắn hơn (vd: <strong>schwa</strong>, <strong>coda</strong>, <strong>assimilation</strong>, <strong>fall-rise</strong>).</div>
+
+    <!-- ==================== FILE 3: FINAL EXAM MASTER GUIDE ==================== -->
+    <section class="doc-group" data-group="guide">
+      <div class="doc-banner">
+        <h2>Cẩm Nang Ôn Thi Cuối Kỳ — English Phonetics &amp; Phonology</h2>
+        <p>Tích hợp đầy đủ kiến thức đối chiếu từ Peter Roach (4th Ed.) &amp; Slide 6–11, bám sát 1-1 cấu trúc <strong>Final Examination Sample Test</strong> (International University — School of Languages).</p>
+        <div class="chips">
+          <span class="chip">PART 1 · CLO1 (50đ)</span>
+          <span class="chip">PART 2 · CLO2 (30đ)</span>
+          <span class="chip">PART 3 · CLO3 (20đ)</span>
+          <span class="chip">Không trùng lặp · Đủ mọi quy tắc</span>
+        </div>
+      </div>
+
+      <!-- 0. BLUEPRINT -->
+      <details class="card" id="blueprint" open>
+        <summary><span>0. Bản Đồ Cấu Trúc Đề Thi Mẫu (100 Điểm)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phần thi</th>
+                  <th class="c">CLO</th>
+                  <th>Dạng bài &amp; Số câu</th>
+                  <th class="c">Điểm</th>
+                  <th>Trọng tâm kiến thức</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>PART 1</strong><br><small>Theory-Oriented</small></td>
+                  <td class="c"><strong>CLO1</strong></td>
+                  <td>
+                    • <strong>Q1–15:</strong> Trắc nghiệm lý thuyết (15 × 2đ)<br>
+                    • <strong>Q16–17:</strong> Chia âm tiết (2 × 2đ)<br>
+                    • <strong>Q18–20:</strong> Từ khác trọng âm chính (3 × 2đ)<br>
+                    • <strong>Q21–25:</strong> Chọn tone theo thái độ (5 × 2đ)
+                  </td>
+                  <td class="c"><strong>50đ</strong><br><small>(30+4+6+10)</small></td>
+                  <td>Toàn bộ lý thuyết Bài 6–11; Syllable Division; Word Stress; 5 Tones &amp; Functions of Intonation</td>
+                </tr>
+                <tr>
+                  <td><strong>PART 2</strong><br><small>Application-Oriented</small></td>
+                  <td class="c"><strong>CLO2</strong></td>
+                  <td>
+                    • <strong>Task 1 (Q26–40):</strong> Bảng phân tích âm tiết (15 × 1đ, dùng <span class="ipa">Ø</span>)<br>
+                    • <strong>Task 2 (Q41–55):</strong> Điền <strong>Phonetic transcription</strong> kèm Diacritics (15 × 1đ)
+                  </td>
+                  <td class="c"><strong>30đ</strong><br><small>(15+15)</small></td>
+                  <td>Phonotactics (Onset 0–3, Peak, Coda 0–4); 7 Phonological Rules + Diacritics (<span class="ipa">ʰ, ̃, ̪, ̥, ̩, ˑ, ˘, ɫ</span>)</td>
+                </tr>
+                <tr>
+                  <td><strong>PART 3</strong><br><small>Application-Oriented</small></td>
+                  <td class="c"><strong>CLO3</strong></td>
+                  <td>• Phân tích <strong>4 hiện tượng Connected Speech</strong> trong hội thoại + phiên âm (đủ <strong>3 quá trình</strong> + 1 tự chọn)</td>
+                  <td class="c"><strong>20đ</strong></td>
+                  <td>Assimilation (Place, Manner, Voicing, Coalescent), Elision, Linking (<span class="ipa">C+V</span>, Linking <span class="ipa">/r/</span>, Intrusive <span class="ipa">/r, j, w/</span>)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- PART 1 HEADER -->
+      <div class="section-divider">
+        <span class="part-pill">PART 1 · CLO1 · 50 ĐIỂM</span>
+        <h2>Lý Thuyết, Chia Âm Tiết, Trọng Âm &amp; Ngữ Điệu</h2>
+      </div>
+
+      <!-- 1A. THEORY Q1-15 -->
+      <details class="card" id="p1-theory" open>
+        <summary><span>1A. Kiến thức nền cho Trắc nghiệm Lý thuyết (Questions 1–15 · 30đ)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <h4>1. Phonemes, Phones, Allophones, Distribution &amp; Transcription (Roach Ch. 5 + Ch. 4/6/7 ↔ Slide 6)</h4>
+          <ul>
+            <li><strong>Segment:</strong> Đoạn âm tách từ dòng lời nói liên tục (<span class="ipa">man = /m/ + /æ/ + /n/</span>).</li>
+            <li><strong>Phoneme <span class="ipa">/ /</span>:</strong> Đơn vị âm thanh <strong>nhỏ nhất, trừu tượng, khu biệt nghĩa</strong> (như bộ chữ cái / quân cờ cố định). Đổi 1 âm vị → đổi nghĩa (<code>bed/bad</code>, <code>pit/pet/pat/putt/pot/put</code>, <code>choke/joke</code>, <code>bag/back</code>).</li>
+            <li><strong>Phone <span class="ipa">[ ]</span>:</strong> Âm thanh <strong>vật lý thực tế</strong> trong lời nói (&gt; 44 trong tiếng Anh).</li>
+            <li><strong>Allophone:</strong> Các hiện thực hóa vật lý khác nhau của <strong>cùng 1 âm vị</strong> theo vị trí mà không đổi nghĩa (<span class="ipa">pat [pʰæt]</span> vs <span class="ipa">map [mæp]</span>; <span class="ipa">/l/</span> → <span class="ipa">[l], [ɫ], [l̥], [l̩]</span>).</li>
+            <li><strong>Hệ thống 44 âm vị tiếng Anh (BBC):</strong>
+              <ul>
+                <li><strong>20 nguyên âm:</strong> 7 ngắn (<span class="ipa">ɪ, e, æ, ʌ, ɒ, ʊ, ə</span>) + 5 dài (<span class="ipa">iː, ɜː, ɔː, ɑː, uː</span>) + 8 nguyên âm đôi (<span class="ipa">ɪə, ʊə, eə, eɪ, ɔɪ, aɪ, əʊ, aʊ</span>).</li>
+                <li><strong>24 phụ âm:</strong> 8 cặp Fortis/Voiceless – Lenis/Voiced (<span class="ipa">p/b, t/d, k/g, tʃ/dʒ, f/v, θ/ð, s/z, ʃ/ʒ</span>) + 8 đơn (<span class="ipa">m, n, ŋ, h, l, r, w, j</span>).</li>
+              </ul>
+            </li>
+            <li><strong>Minimal Pair:</strong> 2 từ khác nghĩa, giống hoàn toàn trừ <strong>DUY NHẤT 1 âm tại cùng 1 vị trí</strong> (<code>tip/dip</code>, <code>pin/bin</code>, <code>ride/road</code>, <code>thin/thing</code>). <strong>Bẫy thi:</strong> <span class="ipa">thing /θɪŋ/</span> (3 âm) vs <span class="ipa">think /θɪŋk/</span> (4 âm) → <strong>KHÔNG</strong> phải minimal pair.</li>
+            <li><strong>Complementary Distribution (CD):</strong> 2 phones <strong>không bao giờ</strong> xuất hiện cùng vị trí (<span class="ipa">[tʰ]</span> trong <em>top</em> vs <span class="ipa">[t]</span> trong <em>stop</em>; <span class="ipa">[l̥]</span> <em>play</em>, <span class="ipa">[l]</span> <em>lay</em>, <span class="ipa">[ɫ]</span> <em>call</em>).</li>
+            <li><strong>Free Variation (FV):</strong> 2 âm <strong>có thể</strong> xuất hiện cùng vị trí mà không đổi nghĩa — ở allophones (<span class="ipa">back [bækʰ] ~ [bæk]</span>, đầu <em>bad</em> vô thanh nhẹ vs hữu thanh mạnh) hoặc ở phonemes (<span class="ipa">economics /ˌiːkəˈnɒmɪks/ ~ /ˌekəˈnɒmɪks/</span>, <span class="ipa">either /ˈaɪðə(r)/ ~ /ˈiːðə(r)/</span>).</li>
+            <li><strong>Ký hiệu &amp; Phiên âm:</strong>
+              <ul>
+                <li><em>Phonemic symbols:</em> Đúng 44 ký hiệu (có ký hiệu 2 chữ như <span class="ipa">/tʃ/</span>; Roach thể hiện cả chất lượng &amp; độ dài như <span class="ipa">ɪ</span> vs <span class="ipa">iː</span>). 2 bài tập phiên âm: <em>from dictation</em> &amp; <em>from a written text</em>.</li>
+                <li><strong>Theo Roach:</strong> (1) <em>Phonemic <span class="ipa">/ /</span></em>; (2) <em>Phonetic <span class="ipa">[ ]</span></em> gồm <em>Broad phonetic</em>, <em>Narrow phonetic</em> (chi tiết, dùng diacritics), và <em>Allophonic</em> (nền phonemic + ký hiệu allophone).</li>
+                <li><strong>Phân loại khác (Slide 6):</strong> (1) <em>Phonemic = Broad phonetic (dictionary)</em>; (2) <em>Phonetic = Narrow phonetic</em>.</li>
+              </ul>
+            </li>
+            <li><strong>Phonology (3 lĩnh vực):</strong> (1) Hệ thống âm vị; (2) Tổ hợp âm vị &amp; cấu trúc âm tiết (không có đầu <span class="ipa">zbf</span>, cuối <span class="ipa">æh</span>); (3) <strong>Suprasegmental phonology</strong> (stress, intonation).</li>
+          </ul>
+
+          <h4>2. Bản chất âm tiết &amp; Nguyên âm trong Phonotactics (Roach Ch. 8 ↔ Slide 7A)</h4>
+          <div class="tree-box">
+            <svg viewBox="0 0 520 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ cấu trúc âm tiết tiếng Anh">
+              <line x1="260" y1="36" x2="120" y2="76" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5,4"/>
+              <line x1="260" y1="36" x2="365" y2="76" stroke="currentColor" stroke-opacity="0.85" stroke-width="2.2"/>
+              <line x1="365" y1="106" x2="275" y2="142" stroke="currentColor" stroke-opacity="0.85" stroke-width="2.2"/>
+              <line x1="365" y1="106" x2="450" y2="142" stroke="currentColor" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="5,4"/>
+
+              <rect x="200" y="6" width="120" height="30" rx="8" fill="#2563eb"/>
+              <text x="260" y="25" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">SYLLABLE</text>
+
+              <rect x="42" y="76" width="156" height="30" rx="8" fill="#0f766e"/>
+              <text x="120" y="95" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">ONSET (0–3 C · tùy chọn)</text>
+
+              <rect x="300" y="76" width="130" height="30" rx="8" fill="#0f766e"/>
+              <text x="365" y="95" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">RHYME (bắt buộc)</text>
+
+              <rect x="178" y="142" width="194" height="28" rx="8" fill="#dc2626"/>
+              <text x="275" y="160" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">PEAK / NUCLEUS (bắt buộc)</text>
+
+              <rect x="382" y="142" width="134" height="28" rx="8" fill="#475569"/>
+              <text x="449" y="160" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="700">CODA (0–4 C · tùy chọn)</text>
+            </svg>
+          </div>
+          <ul>
+            <li><strong>Phonetic ground:</strong> Đỉnh (Peak/Nucleus) ít cản khí, vang nhất (<strong>sonorant</strong>, đỉnh <strong>sonority</strong>); phụ âm hai bên cản khí mạnh hơn (<strong>obstruent</strong>), độ vang giảm dần.</li>
+            <li><strong>Phonological ground (Phonotactics):</strong> Khả năng kết hợp âm vị — đầu từ <strong>0–3</strong> phụ âm; cuối từ <strong>0–4</strong> phụ âm.</li>
+            <li><strong>4 dạng cơ bản:</strong> <em>Minimum syllable</em> (<code>are, or, err, m, ʃ</code>), có <em>Onset</em> (<code>bar, key, spa</code>), có <em>Coda</em> (<code>am, ought, ease</code>), có cả hai (<code>ran, sat, seat</code>).</li>
+            <li><strong>Free vs. Checked vowels (Slide 7A):</strong>
+              <ul>
+                <li><strong>Free vowels</strong> (long vowels &amp; diphthongs): không cần coda trong âm tiết mở.</li>
+                <li><strong>Checked vowels</strong> (<span class="ipa">ɪ, e, æ, ʌ, ɒ, ʊ</span>): <strong>bắt buộc</strong> có phụ âm đi sau (âm tiết đóng). <em>Ngoại lệ:</em> <span class="ipa">yeah /jæ/, eh /e/, duh/huh/uh/uh-huh</span>.</li>
+                <li><strong>Schwa <span class="ipa">/ə/</span>:</strong> không thuộc free hay checked (không bao giờ ở âm tiết nhấn).</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h4>3. Strong and Weak Syllables (Roach Ch. 9 ↔ Slide 7B)</h4>
+          <div class="grid-2">
+            <div class="mini-card">
+              <strong class="head">Strong Syllables</strong>
+              Dài hơn, cường độ cao hơn, có thể mang trọng âm (vẫn có thể không nhấn, vd <code>-lect</code> trong <span class="ipa">ˈdialect</span>). Peak = nguyên âm dài/đôi/ba (có hoặc không coda) <strong>HOẶC</strong> nguyên âm ngắn <span class="ipa">ɪ, e, æ, ʌ, ɒ, ʊ</span> <strong>bắt buộc có coda</strong>.
+            </div>
+            <div class="mini-card">
+              <strong class="head">Weak Syllables</strong>
+              Ngắn hơn, cường độ thấp hơn, <strong>LUÔN không nhấn</strong>. Peak chỉ gồm: (1) <span class="ipa">/ə/</span> (có/không coda: <em>better, open, photograph</em>); (2) <span class="ipa">/i/</span>, <span class="ipa">/u/</span> không coda (<em>happy, radio, thank you, influence</em>); (3) <span class="ipa">/ɪ/</span> không coda trước âm tiết mở đầu bằng phụ âm (<em>architect, event, herbicide</em>); (4) <strong>Syllabic C</strong> (<em>bottle, sudden</em>).
+            </div>
+          </div>
+          <ul>
+            <li><strong>Schwa <span class="ipa">/ə/</span>:</strong> Nguyên âm phổ biến nhất; chất lượng <strong>mid, central, lax</strong>. <strong>10 quy tắc chính tả → <span class="ipa">/ə/</span>:</strong>
+              (1) <code>a</code> (mạnh <span class="ipa">æ</span>): <em>attend, character, barracks</em>;
+              (2) <code>ar</code> (mạnh <span class="ipa">ɑː</span>): <em>particular, molar, monarchy</em>;
+              (3) đuôi tính từ <code>-ate</code> (mạnh <span class="ipa">eɪ</span>): <em>intimate, accurate, desolate</em> (<em>ngoại lệ:</em> <span class="ipa">private /ˈpraɪvɪt/</span>);
+              (4) <code>o</code> (mạnh <span class="ipa">ɒ/əʊ</span>): <em>tomorrow, potato, carrot</em>;
+              (5) <code>or</code> (mạnh <span class="ipa">ɔː</span>): <em>forget, ambassador, opportunity</em>;
+              (6) <code>e</code> (mạnh <span class="ipa">e</span>): <em>settlement, violet, postmen</em>;
+              (7) <code>er</code> (mạnh <span class="ipa">ɜː</span>): <em>perhaps, stronger, superman</em>;
+              (8) <code>u</code> (mạnh <span class="ipa">ʌ</span>): <em>autumn, support, halibut</em>;
+              (9) <code>ough</code>: <em>thorough, borough</em>;
+              (10) <code>ou</code> (mạnh <span class="ipa">aʊ</span>): <em>gracious, callous</em>.
+            </li>
+            <li><strong>Middle <span class="ipa">/i/</span> &amp; <span class="ipa">/u/</span> (neutralised):</strong> Đối lập <span class="ipa">iː/ɪ</span> và <span class="ipa">uː/ʊ</span> bị trung hòa trong âm tiết yếu (không tính vào bộ 44 âm vị).
+              <ul>
+                <li><strong><span class="ipa">/i/</span> (4 vị trí):</strong> (a) cuối <code>-y/-ey</code> sau phụ âm (<em>happy, valley, monkey</em>) và trước hậu tố nguyên âm (<em>happier, easiest, hurrying</em>; <em>trước phụ âm dùng <span class="ipa">ɪ</span>: happily</em>); (b) tiền tố <code>re-, pre-, de-</code> không nhấn + trước nguyên âm (<em>react, preoccupy, deodorant, create</em>; <em>khác prefer /prɪˈfɜː/</em>); (c) hậu tố <code>-iate, -ious</code> 2 âm tiết (<em>appreciate, hilarious</em>); (d) từ chức năng không nhấn <code>he, she, we, me, be</code> &amp; <code>the</code> trước nguyên âm. <em>(Âm tiết yếu khác viết bằng i, e → <span class="ipa">/ɪ/</span>: resist, enough, incident, swimming, liquid.)</em></li>
+                <li><strong><span class="ipa">/u/</span> (2 vị trí):</strong> (a) từ chức năng không nhấn <code>you, to, into, do</code> (không đứng ngay trước phụ âm) và <code>through, who</code> (mọi vị trí không nhấn); (b) trước nguyên âm khác trong từ không nhấn (<em>evacuate/evacuation, influenza</em>).</li>
+              </ul>
+            </li>
+            <li><strong>Syllabic Consonants (<span class="ipa">l̩, n̩, m̩, ŋ̩, r̩</span>):</strong>
+              <ul>
+                <li><strong><span class="ipa">l̩</span></strong> (dark l; <em>lateral release</em> sau âm lợi): phụ âm + <code>-le/-les</code> (<em>cattle, bottle, muddle, couple, struggle</em>; giữ nguyên trước hậu tố nguyên âm: <em>bottling, struggling</em>; đối lập <span class="ipa">coddling /ˈkɒdl̩ɪŋ/</span> vs <span class="ipa">codling /ˈkɒdlɪŋ/</span>); phụ âm + <code>-al/-el</code> (<em>panel, petal, kernel, pedal, parcel, papal, Babel, ducal</em>; từ hiếm có thể <span class="ipa">əl</span>: <em>missal, acquittal</em>).</li>
+                <li><strong><span class="ipa">n̩</span></strong> (<em>nasal release</em> sau <span class="ipa">t, d</span>): ít ở đầu từ (<em>tonight, canary, fanatic, sonata</em> dùng <span class="ipa">ən</span>); rất phổ biến giữa/cuối sau <span class="ipa">t, d, s, z</span> (<em>eaten, threaten, cotton, button, listen, fasten, sadden, burden</em>) và <span class="ipa">f, v</span> (<em>seven, heaven, often</em>); <strong>KHÔNG</strong> dùng sau <span class="ipa">l, tʃ, dʒ</span> (<em>sullen, Christian, pigeon</em>), hiếm sau <code>nasal + plosive</code> (<em>Minton, lantern, London, abandon, Camden</em>) và <code>-an/-on</code> sau ngạc mềm (<em>toboggan, wagon</em>); tùy chọn <span class="ipa">n̩/ən</span> sau âm môi (<em>happen, ribbon</em>), ngạc mềm + <code>-en</code> (<em>thicken, waken</em>), <code>l + plosive</code> (<em>Wilton</em>).</li>
+                <li><strong><span class="ipa">m̩, ŋ̩</span>:</strong> chỉ do đồng hóa/lược âm (<em>happen [ˈhæpm̩], uppermost, rhythm, socialism; thicken [ˈθɪkŋ̩], broken key</em>).</li>
+                <li><strong><span class="ipa">r̩</span>:</strong> phổ biến giọng rhotic; hiếm ở BBC (<em>preference</em>; cặp <span class="ipa">hungry /ˈhʌŋɡri/</span> vs <span class="ipa">Hungary /ˈhʌŋɡr̩i/</span>).</li>
+                <li><strong>Tổ hợp 2 âm:</strong> <span class="ipa">national /ˈnæʃn̩l̩/, literal /ˈlɪtr̩l̩/, visionary /ˈvɪʒn̩r̩i/, veteran /ˈvetr̩n̩/</span>.</li>
+              </ul>
+            </li>
+          </ul>
+
+          <h4>4. Bản chất &amp; Cấp độ Word Stress (Roach Ch. 10.1–10.2 ↔ Slide 9)</h4>
+          <ul>
+            <li><strong>Production:</strong> Nhiều năng lượng cơ bắp hơn → <strong>higher subglottal pressure</strong>.</li>
+            <li><strong>Perception (Prominence — xếp từ mạnh nhất đến yếu nhất):</strong> <strong>(1) Pitch</strong> (mạnh nhất) &gt; <strong>(2) Length</strong> (rất mạnh) &gt; <strong>(3) Loudness</strong> &gt; <strong>(4) Quality</strong> (nổi bật trên nền âm tiết yếu).</li>
+            <li><strong>3 cấp độ:</strong> <strong>Primary (<span class="ipa">ˈ</span>)</strong> (có pitch movement) &gt; <strong>Secondary (<span class="ipa">ˌ</span>)</strong> (<span class="ipa">ˌfəʊtəˈɡræfɪk</span>, <span class="ipa">ˌænθrəˈpɒlədʒi</span>) &gt; <strong>Unstressed</strong> (âm không nhấn có nguyên âm đầy đủ vẫn nổi hơn âm có <span class="ipa">/ə/</span> như <span class="ipa">pəʊˈetɪk</span> vs <span class="ipa">pəˈθetɪk</span>; mức <em>tertiary</em> không dùng trong phiên âm).</li>
+            <li><strong>4 tiêu chí đặt trọng âm:</strong> (1) Simple vs. Complex; (2) Từ loại; (3) Số âm tiết; (4) Cấu trúc Strong/Weak (<strong>chỉ âm tiết mạnh mới mang trọng âm</strong>).</li>
+          </ul>
+
+          <h4>5. Strong Forms &amp; Weak Forms (Roach Ch. 12 ↔ Slide 10A)</h4>
+          <ul>
+            <li>~40 <strong>function words</strong> có 2 dạng (2 lý do học: tránh giọng ngoại quốc gượng gạo &amp; <strong>nghe hiểu</strong> người bản ngữ). <strong>Content words</strong> (N, Main V, Adj, Adv) <strong>CHỈ có strong form</strong>. Phân biệt với <strong>Contracted forms</strong> (<code>it's, we've, don't</code>).</li>
+            <li><strong>4 trường hợp BẮT BUỘC dùng Strong Form:</strong>
+              (1) <strong>Cuối câu</strong> (<em>Chips are what I'm fond of</em> <span class="ipa">/ɒv/</span> — <em>trừ đại từ <code>she, he, we, you, him, her, them, us</code> vẫn yếu; <code>to</code> cuối câu dùng <span class="ipa">/tu/</span>; <code>there</code> cuối câu dùng <span class="ipa">/ðə/</span> hoặc <span class="ipa">/ðeə/</span></em>);
+              (2) <strong>Đối lập (Contrast)</strong> (<em>from him, not to him</em>) hoặc <strong>giới từ đẳng lập</strong> (<em>to and from, of and about</em>);
+              (3) <strong>Nhấn mạnh (Emphasis)</strong> (<em>You must <span class="ipa">/mʌst/</span> give me more money</em>);
+              (4) <strong>Trích dẫn / nhắc từ (Cited/Quoted)</strong> (<em>put “and” <span class="ipa">/ænd/</span> at the end</em>).
+            </li>
+            <li><strong>2 quy tắc đặc biệt:</strong> (a) Từ yếu bắt đầu bằng <code>h</code> (<code>he, his, her, have, has, had</code>) <strong>giữ <span class="ipa">/h/</span> đầu câu</strong>, vị trí khác thường lược; (b) Trợ động từ <strong>phủ định (+ not) KHÔNG BAO GIỜ có dạng yếu</strong>.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nhóm từ</th>
+                  <th>Từ</th>
+                  <th>Weak form (C / V)</th>
+                  <th>Strong / Cuối câu &amp; Lưu ý</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3"><strong>Mạo từ &amp; Liên từ</strong></td>
+                  <td><code>the</code> · <code>a, an</code></td>
+                  <td><span class="ipa">ðə</span> (C) / <span class="ipa">ði</span> (V) · <span class="ipa">ə</span> (C) / <span class="ipa">ən</span> (V)</td>
+                  <td><span class="ipa">ðiː</span> · <span class="ipa">eɪ, æn</span></td>
+                </tr>
+                <tr>
+                  <td><code>and</code> · <code>but</code> · <code>than</code> · <code>as</code></td>
+                  <td><span class="ipa">ən</span> (hoặc <span class="ipa">n̩</span> sau t,d,s,z,ʃ) · <span class="ipa">bət</span> · <span class="ipa">ðən</span> · <span class="ipa">əz</span></td>
+                  <td><span class="ipa">ænd</span> · <span class="ipa">bʌt</span> · <span class="ipa">ðæn</span> · cuối: <span class="ipa">æz</span></td>
+                </tr>
+                <tr>
+                  <td><code>that</code></td>
+                  <td><span class="ipa">ðət</span> (CHỈ khi là từ quan hệ / liên từ)</td>
+                  <td><span class="ipa">ðæt</span> (luôn mạnh khi là từ chỉ định)</td>
+                </tr>
+                <tr>
+                  <td rowspan="2"><strong>Đại từ &amp; Sở hữu</strong><br><small>(vẫn yếu ở cuối câu)</small></td>
+                  <td><code>his</code> · <code>her</code> (SH) · <code>your</code></td>
+                  <td><span class="ipa">ɪz</span> (đầu <span class="ipa">hɪz</span>) · <span class="ipa">ə / ər</span> · <span class="ipa">jə / jər</span></td>
+                  <td><code>his</code> đại từ sở hữu luôn <span class="ipa">hɪz</span> · <span class="ipa">hɜː</span> · <span class="ipa">jɔː</span></td>
+                </tr>
+                <tr>
+                  <td><code>she, we, you, he</code><br><code>him, her(O), them, us</code></td>
+                  <td><span class="ipa">ʃi, wi, ju, i</span> (đầu <span class="ipa">hi</span>)<br><span class="ipa">ɪm, ə</span> (đầu <span class="ipa">hə</span>)<span class="ipa">, ðəm, əs</span></td>
+                  <td><span class="ipa">ʃiː, wiː, juː, hiː</span><br><span class="ipa">hɪm, hɜː, ðem, ʌs</span></td>
+                </tr>
+                <tr>
+                  <td rowspan="3"><strong>Giới từ &amp; Hạn định</strong></td>
+                  <td><code>at, for, from, of</code><br><code>to</code> · <code>in, on</code> (Slide)</td>
+                  <td><span class="ipa">ət, fə/fər, frəm, əv</span><br><span class="ipa">tə</span> (C) / <span class="ipa">tu</span> (V) · <span class="ipa">ɪn, ɒn</span></td>
+                  <td>Cuối: <span class="ipa">æt, fɔː, frɒm, ɒv</span><br><code>to</code> cuối câu: <span class="ipa">tu</span> (không <span class="ipa">tə</span>) · <span class="ipa">ɪn, ɒn</span></td>
+                </tr>
+                <tr>
+                  <td><code>some</code></td>
+                  <td><span class="ipa">səm</span> (trước N không đếm được / số nhiều)</td>
+                  <td><span class="ipa">sʌm</span> (trước N đếm được số ít hoặc cuối câu)</td>
+                </tr>
+                <tr>
+                  <td><code>there</code></td>
+                  <td><span class="ipa">ðə</span> (C) / <span class="ipa">ðər</span> (V) (tồn tại)</td>
+                  <td>Chỉ định luôn <span class="ipa">ðeə/ðeər</span>; cuối câu tồn tại: <span class="ipa">ðə</span> hoặc <span class="ipa">ðeə</span></td>
+                </tr>
+                <tr>
+                  <td rowspan="2"><strong>Trợ ĐT &amp; Khuyết thiếu</strong></td>
+                  <td><code>can, could, shall, should</code><br><code>have, has, had</code> · <code>will, would</code></td>
+                  <td><span class="ipa">kən, kəd, ʃəl/ʃl̩, ʃəd</span><br><span class="ipa">əv, əz, əd</span> (đầu có h) · <span class="ipa">wɪl, wəd</span></td>
+                  <td>Cuối: <span class="ipa">kæn, kʊd, ʃæl, ʃʊd</span><br><span class="ipa">hæv, hæz, hæd</span> · <span class="ipa">wɪl, wʊd</span></td>
+                </tr>
+                <tr>
+                  <td><code>must</code> · <code>do, does</code><br><code>am, are, was, were</code></td>
+                  <td><span class="ipa">məs</span> (C) / <span class="ipa">məst</span> (V) · <span class="ipa">də/du, dəz</span><br><span class="ipa">əm, ə/ər, wəz, wə/wər</span></td>
+                  <td><code>must</code> cuối/suy luận: <span class="ipa">mʌst</span> · <span class="ipa">duː, dʌz</span><br><span class="ipa">æm, ɑː, wɒz, wɜː</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>6. Rhythm &amp; Intonation Form (Roach Ch. 14.1, 15–17 ↔ Slide 10B)</h4>
+          <ul>
+            <li><strong>Rhythm:</strong> Tiếng Anh là <strong>stress-timed</strong> (khoảng thời gian giữa các âm tiết nhấn tương đương nhau; giống Nga, Ả Rập) ↔ <strong>syllable-timed</strong> (mọi âm tiết dài đều nhau: Pháp, Telugu, Yoruba). 3 quy tắc trọng âm câu: Content words nhấn, Structure words không nhấn, khoảng cách giữa từ nhấn bằng nhau.</li>
+            <li><strong>Foot:</strong> Bắt đầu bằng <strong>1 âm tiết nhấn</strong> + mọi âm tiết không nhấn sau nó đến trước âm tiết nhấn kế tiếp (âm không nhấn đầu câu đứng ngoài foot). <strong>Stress-shift</strong> tạo luân phiên mạnh–yếu (<span class="ipa">comˈpact → ˈcompact ˈdisk</span>, <span class="ipa">thirˈteen → ˈthirteenth ˈplace</span>, <span class="ipa">Westˈminster → ˈWestminster ˈAbbey</span>). Thực nghiệm cho thấy nhịp là thang liên tục (<em>arhythmical ↔ stress-timed</em>), hữu ích nhất để rèn tương phản strong/weak.</li>
+            <li><strong>Intonation Form:</strong> Thuộc <em>suprasegmental / prosodic phonology</em>. <strong>Pitch</strong> là cảm nhận thính giác (khác <em>fundamental frequency</em> vật lý); có giá trị ngôn ngữ khi: (1) kiểm soát được; (2) nghe phân biệt được; (3) tạo đối lập. Tiếng Anh là <strong>intonation language</strong> (khác <strong>tone languages</strong> như Kono, Trung, Thái, Việt).</li>
+            <li><strong>Phân cấp đơn vị:</strong> <span class="ipa">Utterance → Tone-unit → Foot → Syllable → Phoneme</span>.</li>
+            <li><strong>Cấu trúc Simple Tone-Unit:</strong> <span class="ipa">(PH) (H) TS (T)</span> — chỉ <strong>TS (Tonic Syllable / Nucleus)</strong> bắt buộc; <span class="ipa">||</span> ranh giới có nghỉ, <span class="ipa">|</span> không nghỉ; âm nhấn trong tail đánh dấu <span class="ipa">·</span>.</li>
+            <li><strong>Pitch trong Tail</strong> (do tone của TS quyết định hoàn toàn): Rise (lên dần), Fall (xuống dần), Level (ngang), Fall–rise (1 âm tiết: Fall TS + Rise tail [<em>tonal rhyme</em>]; ≥2 âm tiết: Fall TS, giữ thấp tới âm nhấn cuối tail rồi Rise, hoặc Rise ở âm cuối cùng nếu tail không có âm nhấn), Rise–fall (1 âm tiết: Rise TS + Fall tail; ≥2 âm tiết: âm ngay sau TS luôn cao hơn, tiếp sau xuống thấp).</li>
+            <li><strong>High Head (<span class="ipa">ˈ</span>) vs. Low Head (<span class="ipa">ˌ</span>):</strong> High head cao hơn đầu tone (bước xuống dần — <strong>declination</strong>); Low head thấp hơn đầu tone (giữ thấp trước Rise, bước lên trước Fall). Âm không nhấn giữ mức cao độ của âm nhấn trước.</li>
+            <li><strong>Vấn đề phân tích (Roach Ch. 17):</strong> <strong>Compound tone-unit</strong> (2 TS Fall + Rise: <code>Ive \seen /him</code> [mạnh <span class="ipa">hɪm</span>] vs <code>Ive ∨seen him</code> [yếu <span class="ipa">ɪm</span>]); ranh giới không nghỉ nhận diện qua bước nhảy pitch (<em>return home</em>) &amp; đứt nhịp; <em>Anomalous tone-units</em>; hệ <strong>Autosegmental (ToBI)</strong> dùng <span class="ipa">H/L</span>, âm nhấn <span class="ipa">*</span>, ranh giới <span class="ipa">-</span> và <span class="ipa">%</span>.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 1B. SYLLABLE DIVISION Q16-17 -->
+      <details class="card" id="p1-syllable-div" open>
+        <summary><span>1B. Dạng bài Chia âm tiết (Questions 16–17 · 4đ)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="callout ok">
+            <div class="callout-title">✅ Kiểm chứng Câu mẫu 0 trong đề: <code>extra</code></div>
+            A. <span class="ipa">/ˈe.kstrə/</span> &nbsp;|&nbsp; <strong>B. <span class="ipa">/ˈek.strə/</span> (ĐÚNG)</strong> &nbsp;|&nbsp; C. <span class="ipa">/ˈeks.trə/</span> &nbsp;|&nbsp; D. <span class="ipa">/ˈekst.rə/</span><br>
+            <strong>Giải thích:</strong> Loại A vì <span class="ipa">/kstr/</span> không thể là Onset hợp lệ tiếng Anh (và loại <span class="ipa">ekstr.ə</span> vì không thể là Coda). Trong 3 phương án hợp lệ còn lại (B, C, D), áp dụng <strong>Maximal Onsets Principle</strong> → kéo tối đa phụ âm sang âm tiết bên phải → chọn <strong>B. <span class="ipa">/ˈek.strə/</span></strong> (onset <span class="ipa">/str/</span> hợp lệ và dài nhất).
+          </div>
+          <h3>Quy trình 3 bước làm Q16–17 không bao giờ sai</h3>
+          <ol>
+            <li><strong>Maximal Onsets Principle:</strong> Đẩy tối đa phụ âm ở giữa sang làm <strong>Onset của âm tiết bên phải</strong> (<span class="ipa">morning → mɔː.nɪŋ</span>).</li>
+            <li><strong>Kiểm tra Phonotactics:</strong> Onset bên phải và Coda bên trái phải hợp lệ (vd: <span class="ipa">/ŋ/</span> cấm làm single onset; tối đa 3 phụ âm đầu <span class="ipa">s + p/t/k + l/r/w/j</span>).</li>
+            <li><strong>Kiểm tra Checked Vowels:</strong> Không để âm tiết bên trái kết thúc mở bằng nguyên âm ngắn <span class="ipa">/ɪ, e, æ, ʌ, ɒ, ʊ/</span> → <strong>kéo 1 phụ âm sang trái làm Coda</strong> (<span class="ipa">better → /ˈbet.ə/</span>, không chia <span class="ipa">/ˈbe.tə/</span>). Với trường hợp kiểu <code>carry</code>, chọn <span class="ipa">/ˈkær.i/</span> (tự nhiên trong giọng rhotic); phụ âm đứng giữa trong trường hợp này gọi là <strong>ambisyllabic</strong>.</li>
+          </ol>
+        </div>
+      </details>
+
+      <!-- 1C. WORD STRESS Q18-20 -->
+      <details class="card" id="p1-stress" open>
+        <summary><span>1C. Dạng bài Tìm từ khác trọng âm chính (Questions 18–20 · 6đ)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="callout warn">
+            <div class="callout-title">⚠️ Phát hiện lỗi tô vàng Câu mẫu 0 trong Sample Test!</div>
+            <strong>Đề mẫu:</strong> A. <code>employee</code> | B. <code>refugee</code> | C. <code>committee</code> | D. <code>volunteer</code> <em>(file mẫu tô vàng D)</em><br>
+            <strong>Phân tích chuẩn theo Roach Ch. 11.2 (p. 83–84):</strong>
+            <ul style="margin:6px 0 4px;">
+              <li>A. <code>employee</code>: <span class="ipa">/ˌemplɔɪˈiː/</span> (âm 3 — hậu tố <code>-ee</code>; giọng Anh có biến thể âm 2 <span class="ipa">/ɪmˈplɔɪiː/</span>)</li>
+              <li>B. <code>refugee</code>: <span class="ipa">/ˌrefjuˈdʒiː/</span> (<strong>âm 3</strong> — hậu tố <code>-ee</code> nhận trọng âm)</li>
+              <li>C. <code>committee</code>: <span class="ipa">/kəˈmɪti/</span> (<strong>âm 2</strong> — luôn nhấn âm 2!)</li>
+              <li>D. <code>volunteer</code>: <span class="ipa">/ˌvɒlənˈtɪə/</span> (<strong>âm 3</strong> — hậu tố <code>-eer</code> nhận trọng âm)</li>
+            </ul>
+            <strong>Kết luận:</strong> <code>refugee</code> (âm 3), <code>volunteer</code> (âm 3) và <code>employee</code> (âm 3) cùng nhấn hậu tố, còn <strong>C. <code>committee</code></strong> nhấn âm 2 → đáp án đúng về ngữ âm là <strong>C</strong>; việc tô vàng <strong>D</strong> trong file mẫu là lỗi tô nhầm theo mặt chữ (<code>-ee</code> vs <code>-eer</code>). Khi thi luôn xét <strong>vị trí trọng âm thực tế</strong>!
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nhóm từ</th>
+                  <th>Quy tắc cốt lõi</th>
+                  <th>Ví dụ &amp; Ngoại lệ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Simple 2 âm tiết</strong></td>
+                  <td>
+                    • <strong>V, Adj, Adv:</strong> nhấn <strong>âm 2</strong> nếu âm 2 mạnh; nhấn <strong>âm 1</strong> nếu âm 2 <strong>yếu</strong> hoặc chứa <span class="ipa">/əʊ/</span>.<br>
+                    • <strong>N:</strong> nhấn <strong>âm 1</strong>, trừ khi âm 1 yếu &amp; âm 2 mạnh → nhấn <strong>âm 2</strong>.
+                  </td>
+                  <td>
+                    • V/Adj âm 2: <em>create, maintain, apply, attract, rotate, divine, correct, alive</em><br>
+                    • V/Adj âm 1: <em>enter, open, envy, lovely, notice; follow, borrow, hollow</em> (<em>ngoại lệ:</em> <code>ˈhonest, ˈperfect</code>)<br>
+                    • N: <em>ˈmoney, ˈproduct, ˈlarynx</em> ↔ <em>baˈlloon, diˈvan, deˈsign</em> (<em>ngoại lệ:</em> <code>comˈplaint</code>)
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Simple 3 âm tiết</strong></td>
+                  <td>
+                    • <strong>V:</strong> âm 3 mạnh → <strong>âm 3</strong>; âm 3 yếu &amp; âm 2 mạnh → <strong>âm 2</strong>; âm 2 &amp; 3 yếu → <strong>âm 1</strong>.<br>
+                    • <strong>N &amp; Adj:</strong> âm 1 mạnh → <strong>âm 1</strong> (kể cả khi âm 3 mạnh); âm 1 yếu → <strong>âm 2</strong>.
+                  </td>
+                  <td>
+                    • V: <em>ˌenterˈtain, ˌresuˈrrect</em> | <em>enˈcounter, deˈtermine</em> | <em>ˈparody, ˈmonitor, ˈsuffocate</em><br>
+                    • N/Adj: <em>ˈquantity, ˈintellect, ˈmarigold, ˈopportune, ˈinsolent</em> | <em>miˈmosa, diˈsaster, poˈtato, syˈnopsis, imˈportant</em><br>
+                    • <em>Mẹo Slide 9:</em> <code>-ate</code> (V) <span class="ipa">/eɪt/</span>, (Adj/N) <span class="ipa">/ət/</span>; <code>-ite/-ise/-ile</code> <span class="ipa">/aɪ/</span>; <code>n+k</code> → <span class="ipa">/ŋk/</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Suffix Nhóm 1</strong><br><small>Tự nhận trọng âm</small></td>
+                  <td><code>-ee, -eer, -ese, -ette, -esque</code> (nếu gốc &gt;1 âm tiết, trọng âm phụ lùi lên, không đặt ngay sát trước hậu tố). Tiền tố: <code>ˈsemicircle</code>.</td>
+                  <td><em>refuˈgee, evacuee, refeˈree, mountaiˈneer, volunˈteer, ˌJapaˈnese, Portuˈguese, cigaˈrette, laundeˈrette, pictuˈresque</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Suffix Nhóm 2</strong><br><small>Không đổi trọng âm gốc</small></td>
+                  <td><code>-able, -age, -al, -en, -ful, -ing, -like, -less, -ly, -ment, -ness, -ous, -fy, -wise, -y</code>; tiền tố <code>un-</code>.<br><em>Riêng <code>-ish</code>:</em> không đổi với Adj (<em>ˈdevilish</em>), nhưng <strong>V gốc &gt;1 âm nhấn ngay trước <code>-ish</code></strong> (<em>reˈplenish, deˈmolish</em>).</td>
+                  <td><em>ˈcomfortable, reˈfusal, ˈwonderful, aˈmazing, ˈpunishment, ˈglorify, unˈpleasant</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Suffix Nhóm 3</strong><br><small>Dịch trọng âm trong gốc</small></td>
+                  <td>
+                    • <strong>Nhấn âm cuối của gốc:</strong> <code>-eous, -graphy, -ial, -ic, -ion, -ious, -ty, -ive</code>.<br>
+                    • <strong><code>-ance, -ant, -ary</code>:</strong> gốc 1 âm → nhấn gốc; gốc &gt;1 âm → nhấn âm cuối gốc nếu mạnh, nếu yếu → nhấn âm kế trước.
+                  </td>
+                  <td><em>advanˈtageous, phoˈtography, proˈverbial, cliˈmatic, magˈnetic, perˈfection, inˈjurious, tranˈquillity, reˈflexive</em>; <em>ˈguidance, imˈportance, cenˈtenary, inˈheritance, ˈmilitary</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Prefixes</strong></td>
+                  <td>Không có quy tắc riêng ổn định → áp dụng quy tắc từ đa âm tiết thông thường.</td>
+                  <td><em>unˈpleasant</em></td>
+                </tr>
+                <tr>
+                  <td><strong>Compound Words</strong><br><small>(2 thành tố)</small></td>
+                  <td>
+                    • <strong>Compound Nouns:</strong> nhấn <strong>thành tố 1</strong> (phân biệt cụm từ nhấn thành tố 2).<br>
+                    • <strong>Compound Adj</strong> (Adj+<code>-ed</code> hoặc số từ đầu) &amp; <strong>Compound Adv:</strong> nhấn <strong>thành tố 2</strong>.<br>
+                    • <strong>Compound Verbs:</strong> đầu trạng từ → <strong>thành tố 2</strong>; đầu loại khác → <strong>thành tố 1</strong>.
+                  </td>
+                  <td>
+                    • N: <em>ˈtypewriter, ˈcar ferry, ˈsunrise, ˈsuitcase, ˈteacup</em> (vs <em>a black ˈboard / ˈblackboard</em>; <em>a sleeping ˈchild / ˈsleeping bag</em>; <em>an English ˈteacher / ˈEnglish teacher</em>)<br>
+                    • Adj/Adv: <em>ˌbad-ˈtempered, ˌhalf-ˈtimbered, ˌthree-ˈwheeler, ˌsecond-ˈclass, ˌheadˈfirst, ˌNorth-ˈEast, ˌdownˈstairs</em><br>
+                    • V: <em>ˌdownˈgrade, ˌback-ˈpedal, ˌill-ˈtreat</em> ↔ <em>ˈproofread, ˈtest-drive</em><br>
+                    • <strong>Variable stress:</strong> stress-shift (<em>a ˌbad-tempered ˈteacher</em>) &amp; tự do (<em>controversy, ice-cream, kilometre, formidable</em>)
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Word-Class Pairs</strong><br><small>2 âm <code>prefix+stem</code></small></td>
+                  <td><strong>N / Adj → âm tiết 1</strong> &nbsp;|&nbsp; <strong>V → âm tiết 2</strong>.</td>
+                  <td><strong>18 cặp Roach:</strong> <em>abstract, conduct, contract, contrast, desert, escort, export, import, insult, object, perfect, permit, present, produce, protest, rebel, record, subject</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <!-- 1D. TONES Q21-25 -->
+      <details class="card" id="p1-tones" open>
+        <summary><span>1D. Dạng bài Chọn Tone / Ngữ điệu theo thái độ (Questions 21–25 · 10đ)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="callout ok">
+            <div class="callout-title">✅ Kiểm chứng Câu mẫu 21 trong đề</div>
+            <code>A: I've heard that it's a good school.</code> / <code>B: <u>Yes</u> (B has reservations or is in limited agreement.)</code><br>
+            → Đáp án: <strong>C. fall-rise</strong> (<span class="ipa">∨yes</span> — đúng theo Roach Ch. 15.4 p. 124–125 &amp; Slide 10 p. 10–11).
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tone</th>
+                  <th class="c">Dấu</th>
+                  <th>Từ khóa nhận diện trong ngoặc <code>( )</code> / ngữ cảnh thi</th>
+                  <th>Ví dụ điển hình</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>A. Fall</strong></td>
+                  <td class="c"><span class="ipa">\</span></td>
+                  <td><strong>Finality, definiteness</strong>, neutral, question answered, stating the obvious, <strong>Wh-questions</strong>, <strong>Tag questions (certain)</strong>, mục cuối khi liệt kê, <strong>new information</strong>.</td>
+                  <td><code>\yes, \no</code>, <code>That is the end of the \news</code>, <code>Stop \talking</code>, <code>How can I \help you?</code>, <code>Blue suits her, \doesn't it?</code></td>
+                </tr>
+                <tr>
+                  <td><strong>B. Rise</strong></td>
+                  <td class="c"><span class="ipa">/</span></td>
+                  <td><strong>More to follow</strong>, invitation to continue, <strong>general / Yes–No questions</strong>, asking for information, <strong>listing</strong> (các mục trước mục cuối), <strong>encouraging</strong>, <strong>Tag questions (uncertain)</strong>, mệnh đề đầu câu phức.</td>
+                  <td><code>/yes, /no</code>, <code>Can you /help me?</code>, <code>It wont /hurt</code>, <code>/red, /blue, /green or \black</code>, <code>Tim isn't English, /is he?</code></td>
+                </tr>
+                <tr>
+                  <td><strong>C. Fall–rise</strong></td>
+                  <td class="c"><span class="ipa">∨</span></td>
+                  <td><strong>Limited agreement, reservation</strong>, <strong>uncertainty, doubt, hesitation</strong>, <strong>requesting</strong>, <strong>contrast</strong> ngầm, <strong>given/shared info</strong>, gọi tên (<code>∨John</code>).</td>
+                  <td><code>∨yes, ∨no</code>, <code>You ∨may be right</code>, <code>Its ∨possible</code>, <code>Can I ∨buy it?</code>, <code>The weather was ∨okay</code></td>
+                </tr>
+                <tr>
+                  <td><strong>D. Rise–fall</strong></td>
+                  <td class="c"><span class="ipa">∧</span></td>
+                  <td><strong>Strong feeling of approval, disapproval, surprise, being impressed</strong>.</td>
+                  <td><code>∧yes, ∧no</code>, <code>You were ∧first</code>, <code>∧All of them</code>, <code>∧lovely</code>, <code>i∧mmense</code></td>
+                </tr>
+                <tr>
+                  <td><strong>E. Level</strong></td>
+                  <td class="c"><span class="ipa">_</span></td>
+                  <td><strong>Routine, boring, uninteresting</strong> (điểm danh, trả lời chuỗi câu hỏi thủ tục).</td>
+                  <td><code>_yes, _no</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>3 nhóm biến thái độ (Roach 18.1):</strong> (1) <em>Sequential</em> (thuộc ngữ điệu: PH, H, TS, T; pauses; boundaries); (2) <em>Prosodic</em> (thuộc ngữ điệu: width of pitch range, key [high/mid/low], loudness, speed, voice quality [phonation type], rhythmicality); (3) <em>Paralinguistic</em> (ngoài ngôn ngữ: nét mặt, cử chỉ, body language, tiếng cười/nức nở).</li>
+            <li><strong>3 chức năng còn lại (Roach Ch. 19):</strong>
+              <ul>
+                <li><strong>Accentual:</strong> Đặt <strong>tonic stress (focus)</strong> — mặc định từ nội dung cuối; dịch sớm khi <em>contrast</em>, <em>emphasis</em>, giải mơ hồ (<code>I have plans to \leave</code> vs <code>I have \plans to ·leave</code>), hoặc phần cuối <em>given/predictable</em> (<code>take the \dog for a ·walk</code> vs <code>to the \vet</code>).</li>
+                <li><strong>Grammatical:</strong> Ranh giới tone-unit giải mơ hồ cú pháp (<code>Those who sold ∨quickly | made a \profit</code> vs <code>Those who ∨sold | quickly made a \profit</code>; mệnh đề quan hệ xác định vs không xác định); Yes–No (Rise) vs Wh (Fall); Tag questions (Fall chắc vs Rise hỏi).</li>
+                <li><strong>Discourse:</strong> Attention focusing (<em>information content</em> — trừ câu sự kiện bất ngờ nhấn chủ ngữ như <code>Your coat's on fire</code>; <strong>Fall = new</strong>, <strong>Rise/Fall–rise = given</strong>; <strong>Intonational subordination</strong> = 4 dấu hiệu: <em>low key, increased speed, narrower pitch range, reduced loudness</em>) &amp; <strong>Turn-taking</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- PART 2 HEADER -->
+      <div class="section-divider">
+        <span class="part-pill teal">PART 2 · CLO2 · 30 ĐIỂM</span>
+        <h2>Phân Tích Bảng Âm Tiết &amp; Phiên Âm Ngữ Âm (Diacritics)</h2>
+      </div>
+
+      <!-- 2A. SYLLABLE TABLE Q26-40 -->
+      <details class="card" id="p2-syllable-tbl" open>
+        <summary><span>2A. Task 1: Bảng phân tích Cấu trúc Âm tiết (Questions 26–40 · 15đ)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="callout info">
+            <div class="callout-title">📌 Quy tắc bắt buộc của đề thi</div>
+            Điền đúng <strong>phonemic symbols</strong> vào ô trống; ô nào không cần điền âm phải ghi rõ <strong><span class="ipa">Ø</span></strong>.
+          </div>
+
+          <h3>Câu mẫu <code>(0) cramped</code> &amp; 4 bài mẫu đáp án gốc Roach (p. 63)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="2">Word</th>
+                  <th rowspan="2">IPA</th>
+                  <th colspan="3" class="c">ONSET</th>
+                  <th class="c">PEAK</th>
+                  <th colspan="5" class="c">CODA</th>
+                </tr>
+                <tr>
+                  <th class="c">Pre-init</th>
+                  <th class="c">Initial</th>
+                  <th class="c">Post-init</th>
+                  <th class="c">V</th>
+                  <th class="c">Pre-fin</th>
+                  <th class="c">Final</th>
+                  <th class="c">Post 1</th>
+                  <th class="c">Post 2</th>
+                  <th class="c">Post 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>cramped</strong> <small>(Mẫu 0)</small></td>
+                  <td><span class="ipa">/kræmpt/</span></td>
+                  <td class="c hl-cell">(0a) Ø</td>
+                  <td class="c">k</td>
+                  <td class="c">r</td>
+                  <td class="c"><strong>æ</strong></td>
+                  <td class="c">m</td>
+                  <td class="c">p</td>
+                  <td class="c hl-cell">(0b) t</td>
+                  <td class="c">Ø</td>
+                  <td class="c">Ø</td>
+                </tr>
+                <tr>
+                  <td><strong>squealed</strong> <small>(Roach)</small></td>
+                  <td><span class="ipa">/skwiːld/</span></td>
+                  <td class="c">s</td>
+                  <td class="c">k</td>
+                  <td class="c">w</td>
+                  <td class="c"><strong>iː</strong></td>
+                  <td class="c">Ø</td>
+                  <td class="c">l</td>
+                  <td class="c">d</td>
+                  <td class="c">Ø</td>
+                  <td class="c">Ø</td>
+                </tr>
+                <tr>
+                  <td><strong>eighths</strong> <small>(Roach)</small></td>
+                  <td><span class="ipa">/eɪtθs/</span></td>
+                  <td class="c">Ø</td>
+                  <td class="c">Ø</td>
+                  <td class="c">Ø</td>
+                  <td class="c"><strong>eɪ</strong></td>
+                  <td class="c">Ø</td>
+                  <td class="c">t</td>
+                  <td class="c">θ</td>
+                  <td class="c">s</td>
+                  <td class="c">Ø</td>
+                </tr>
+                <tr>
+                  <td><strong>splash</strong> <small>(Roach)</small></td>
+                  <td><span class="ipa">/splæʃ/</span></td>
+                  <td class="c">s</td>
+                  <td class="c">p</td>
+                  <td class="c">l</td>
+                  <td class="c"><strong>æ</strong></td>
+                  <td class="c">Ø</td>
+                  <td class="c">ʃ</td>
+                  <td class="c">Ø</td>
+                  <td class="c">Ø</td>
+                  <td class="c">Ø</td>
+                </tr>
+                <tr>
+                  <td><strong>texts</strong> <small>(Roach)</small></td>
+                  <td><span class="ipa">/teksts/</span></td>
+                  <td class="c">Ø</td>
+                  <td class="c">t</td>
+                  <td class="c">Ø</td>
+                  <td class="c"><strong>e</strong></td>
+                  <td class="c">Ø</td>
+                  <td class="c">k</td>
+                  <td class="c">s</td>
+                  <td class="c">t</td>
+                  <td class="c">s</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.86rem;color:var(--muted);margin-top:-6px;"><em>Lưu ý Roach về <code>squealed</code>:</em> Ưu tiên <strong>Final = <code>l</code>, Post-final 1 = <code>d</code></strong> (hơn là Pre-final <code>l</code> + Final <code>d</code>) vì <code>-d</code> là hậu tố hình vị và từ gốc <code>squeal</code> kết thúc bằng <code>/l/</code>.</p>
+
+          <h3>Luật điền chính xác từng cột Onset &amp; Coda</h3>
+          <ul>
+            <li><strong>ONSET (0–3 phụ âm):</strong>
+              <ul>
+                <li><em>0 C:</em> cả 3 cột = <span class="ipa">Ø</span>. &nbsp;• <em>1 C:</em> điền vào <strong>Initial</strong> (mọi phụ âm trừ <span class="ipa">/ŋ/</span>; hiếm <span class="ipa">/ʒ/</span>).</li>
+                <li><em>2 C Nhóm 1:</em> <strong>Pre-initial = <span class="ipa">s</span></strong> + <strong>Initial = <span class="ipa">p, t, k, f, m, n</span></strong> (<em>spin, stick, skin, sphere, smell, snow</em>).</li>
+                <li><em>2 C Nhóm 2:</em> <strong>Initial</strong> + <strong>Post-initial = <span class="ipa">l, r, w, j</span></strong> (<em>play, try, quick, few, slip, swim, sue</em>).</li>
+                <li><em>3 C:</em> LUÔN là <strong>Pre-initial = <span class="ipa">s</span></strong> + <strong>Initial = <span class="ipa">p, t, k</span></strong> + <strong>Post-initial = <span class="ipa">l, r, w, j</span></strong> (<em>splay, spray, spew, string, stew, sclerosis, screen, squeak, skewer</em>).</li>
+              </ul>
+            </li>
+            <li><strong>CODA (0–4 phụ âm):</strong>
+              <ul>
+                <li><em>0 C:</em> cả 5 cột = <span class="ipa">Ø</span>. &nbsp;• <em>1 C:</em> điền vào <strong>Final</strong> (mọi phụ âm trừ <span class="ipa">/h, w, j/</span> và <span class="ipa">/r/</span> trong BBC).</li>
+                <li><strong>Pre-final (5 âm):</strong> <span class="ipa">/m, n, ŋ, l, s/</span> (<em>bump, bent, bank, belt, ask</em>).</li>
+                <li><strong>Post-final (5 âm):</strong> <span class="ipa">/s, z, t, d, θ/</span> (<em>bets, beds, backed, bagged, eighth</em> — thường là hình vị riêng).</li>
+                <li><em>3 C:</em> <code>Pre-final + Final + Post 1</code> (<em>helped, banks, bonds, twelfth</em>) <strong>HOẶC</strong> <code>Final + Post 1 + Post 2</code> (<em>fifths, next, lapsed</em>).</li>
+                <li><em>4 C:</em> <code>Pre-final + Final + Post 1 + Post 2</code> (<em>twelfths, prompts</em>) <strong>HOẶC</strong> <code>Final + Post 1 + Post 2 + Post 3</code> (<em>sixths, texts</em>).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 2B. DIACRITICS Q41-55 -->
+      <details class="card" id="p2-diacritics" open>
+        <summary><span>2B. Task 2: Phiên âm Ngữ âm (Phonetic Transcription &amp; Diacritics · Q41–55 · 15đ)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="callout ok">
+            <div class="callout-title">✅ Kiểm chứng Câu mẫu <code>(0) ð̥</code> &amp; 5 Diacritics đề thi nhấn mạnh</div>
+            <strong><code>(0) ð̥</code>:</strong> Phụ âm xát răng hữu thanh <span class="ipa">/ð/</span> ở vị trí đầu/cuối từ bị mất thanh → gắn dấu vô thanh hóa <span class="ipa">̥</span> (<strong>Rule 5</strong>).<br>
+            Đề yêu cầu đặc biệt chú ý <strong>5 nhóm dấu phụ</strong> (giọng RP/BBC, viết nét rõ ràng): <strong>aspiration (<span class="ipa">ʰ</span>), nasalisation (<span class="ipa">̃</span>), dentalisation (<span class="ipa">̪</span>), devoicing (<span class="ipa">̥</span>), syllabic consonants (<span class="ipa">̩</span>)</strong> — kèm rút ngắn (<span class="ipa">ˑ/˘</span>) và dark <span class="ipa">ɫ</span> từ Slide 6.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th class="c">STT</th>
+                  <th>Quy tắc</th>
+                  <th class="c">Dấu</th>
+                  <th>Điều kiện kích hoạt (Quét từng vị trí trong từ)</th>
+                  <th>Ví dụ chuẩn RP/BBC</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="c"><strong>R1</strong></td>
+                  <td><strong>Nasalisation</strong></td>
+                  <td class="c"><span class="ipa">̃</span></td>
+                  <td>Nguyên âm đứng <strong>trước phụ âm mũi <span class="ipa">/m, n, ŋ/</span></strong>.</td>
+                  <td><span class="ipa">stream [strɪ̃ːm]</span>, <span class="ipa">sing [sɪ̃ːŋ]</span>, <span class="ipa">ban [bæ̃n]</span></td>
+                </tr>
+                <tr>
+                  <td class="c"><strong>R2</strong></td>
+                  <td><strong>Shortening</strong><br><small>Pre-fortis clipping</small></td>
+                  <td class="c"><span class="ipa">˘</span> / <span class="ipa">ˑ</span></td>
+                  <td>Nguyên âm (và <span class="ipa">/l, m, n, ŋ/</span> theo Roach 6.4) đứng <strong>trước phụ âm vô thanh (fortis)</strong>.</td>
+                  <td><span class="ipa">bet [bĕt]</span>, <span class="ipa">loose [luˑs]</span>, <span class="ipa">seat [siˑt]</span>, <span class="ipa">site [săɪt]</span></td>
+                </tr>
+                <tr>
+                  <td class="c"><strong>R3</strong></td>
+                  <td><strong>Devoicing sonorants</strong></td>
+                  <td class="c"><span class="ipa">̥</span></td>
+                  <td><span class="ipa">/m, n, l, r, j, w/</span> đứng <strong>sau phụ âm vô thanh đầu âm tiết</strong> (sau <span class="ipa">p, t, k</span> đầu âm tiết nhấn, <span class="ipa">l, r, j, w</span> vừa vô thanh vừa xát).</td>
+                  <td><span class="ipa">snow [sn̥əʊ]</span>, <span class="ipa">smart [sm̥ɑːt]</span>, <span class="ipa">slow [sl̥əʊ]</span>, <span class="ipa">probe [pr̥əʊb]</span>, <span class="ipa">pure [pj̥ʊə]</span>, <span class="ipa">twin [tw̥ɪn]</span></td>
+                </tr>
+                <tr>
+                  <td class="c"><strong>R4</strong></td>
+                  <td><strong>Devoicing Cf</strong></td>
+                  <td class="c"><span class="ipa">̥</span></td>
+                  <td>Phụ âm cuối hữu thanh (<span class="ipa">Cf</span>) trước phụ âm đầu vô thanh (<span class="ipa">Ci</span>) của từ sau.</td>
+                  <td><span class="ipa">expensive coat [ɪkˈspẽnsɪv̥ kəʊt]</span>, <span class="ipa">bad choice [bæd̥ tʃɔ̆ɪs]</span></td>
+                </tr>
+                <tr>
+                  <td class="c"><strong>R5</strong></td>
+                  <td><strong>Devoicing initial/final voiced obstruents</strong></td>
+                  <td class="c"><span class="ipa">̥</span></td>
+                  <td>Âm tắc, xát, tắc-xát hữu thanh (<span class="ipa">/b, d, g, v, ð, z, ʒ, dʒ/</span>) ở <strong>đầu hoặc cuối từ</strong>. <em>(Ký hiệu có đuôi dưới như <span class="ipa">ɡ̊, ŋ̊</span> đặt dấu lên trên.)</em></td>
+                  <td><span class="ipa">bar [b̥ɑː]</span>, <span class="ipa">ebb [eb̥]</span>, <span class="ipa">judge [dʒ̥ʌdʒ̥]</span>, <span class="ipa">prove [pruːv̥]</span>, <strong><span class="ipa">[ð̥]</span></strong></td>
+                </tr>
+                <tr>
+                  <td class="c"><strong>R6</strong></td>
+                  <td><strong>Dentalisation</strong></td>
+                  <td class="c"><span class="ipa">̪</span></td>
+                  <td>Âm lợi <strong><span class="ipa">/t, d, l, n/</span></strong> đứng <strong>trước âm xát răng <span class="ipa">/θ, ð/</span></strong>.</td>
+                  <td><span class="ipa">health [hel̪θ]</span>, <span class="ipa">tenth [tʰẽn̪θ]</span>, <span class="ipa">width [wɪd̪θ]</span>, <span class="ipa">on the [ɒ̃n̪ðə]</span></td>
+                </tr>
+                <tr>
+                  <td class="c"><strong>R7</strong></td>
+                  <td><strong>Aspiration (<span class="ipa">/p, t, k/</span>)</strong></td>
+                  <td class="c"><span class="ipa">ʰ</span></td>
+                  <td>• <strong>Có <span class="ipa">ʰ</span>:</strong> đầu từ hoặc mở đầu <strong>âm tiết nhấn</strong>.<br>• <strong>KHÔNG <span class="ipa">ʰ</span>:</strong> (1) sau <span class="ipa">/s/</span> (<em>spin, stop</em>); (2) cuối từ (<em>top, pit, bark</em>); (3) mở đầu <strong>âm tiết không nhấn</strong> (<em>lantern, soccer, apple</em>).</td>
+                  <td><span class="ipa">cat [kʰæt]</span> vs <span class="ipa">book [bʊk]</span> vs <span class="ipa">spin [spɪn]</span></td>
+                </tr>
+                <tr>
+                  <td class="c"><strong>L</strong></td>
+                  <td><strong>Allophones <span class="ipa">/l/</span></strong></td>
+                  <td class="c"><span class="ipa">l / ɫ / l̥ / l̩</span></td>
+                  <td>Clear <span class="ipa">[l]</span> (trước V: <em>law, live</em>); Dark <span class="ipa">[ɫ]</span> (sau V, trước C hoặc cuối: <em>eel, cold, film</em>); Devoiced <span class="ipa">[l̥]</span> (sau vô thanh đầu âm nhấn: <em>play</em>); Syllabic <span class="ipa">[l̩]</span> (đỉnh âm yếu: <em>cattle</em>).</td>
+                  <td><span class="ipa">file [faɪɫ]</span>, <span class="ipa">battle [ˈbætl̩]</span>, <span class="ipa">field [fiːɫd̥]</span></td>
+                </tr>
+                <tr>
+                  <td class="c"><strong>S</strong></td>
+                  <td><strong>Syllabic C</strong></td>
+                  <td class="c"><span class="ipa">̩</span></td>
+                  <td><span class="ipa">/l, n, m, ŋ, r/</span> làm đỉnh âm tiết yếu không có nguyên âm.</td>
+                  <td><span class="ipa">bottle [ˈbɒtl̩]</span>, <span class="ipa">cotton [ˈkɒtn̩]</span>, <span class="ipa">listen [ˈlɪsn̩]</span>, <span class="ipa">rhythm [ˈrɪðm̩]</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:0.86rem;color:var(--muted);margin-top:-6px;"><em>Bổ sung lý thuyết (Roach 6.4):</em> <strong>Glottalisation <span class="ipa">[ʔ]</span></strong> có thể xuất hiện trước <span class="ipa">/p, t, k, tʃ/</span> (như <span class="ipa">nature [neɪʔtʃə]</span>, <span class="ipa">actor [æʔktə]</span>).</p>
+        </div>
+      </details>
+
+      <!-- PART 3 HEADER -->
+      <div class="section-divider">
+        <span class="part-pill">PART 3 · CLO3 · 20 ĐIỂM</span>
+        <h2>Connected Speech — Template &amp; Bảng Tra Cứu Đầy Đủ</h2>
+      </div>
+
+      <details class="card" id="p3-connected" open>
+        <summary><span>3. Quy tắc, Câu mẫu &amp; Khuôn viết bài ăn trọn 20 điểm</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="callout ok">
+            <div class="callout-title">✅ Kiểm chứng Câu mẫu 0 trong Sample Test</div>
+            <code>0. Assimilation happens in “quite good” (line 4) when alveolar /t/ becomes velar /k/ before the velar /ɡ/: /kwaɪt ɡʊd/ → /kwaɪk ɡʊd/</code><br>
+            <em>Giải thích:</em> <strong>Regressive assimilation of place</strong> (Roach Ch. 14.2 p. 111 &amp; Slide 11 p. 12).
+          </div>
+
+          <div class="callout info">
+            <div class="callout-title">✍️ Khuôn mẫu 3 ý bắt buộc cho mỗi Instance (4 câu = 3 quá trình + 1 tự chọn)</div>
+            (1) <strong>Tên quá trình (+ loại cụ thể)</strong> + trích <strong>cụm từ &amp; số dòng</strong> (đếm theo phần phiên âm) → (2) <strong>Giải thích cơ chế ngữ âm</strong> → (3) <strong>Cặp phiên âm trước <span class="ipa">→</span> sau</strong>.<br>
+            • <em>Assimilation:</em> <code>[Sub-type] assimilation happens in “...” (line X) when [sound A] changes to [sound B] before/after [sound C]: /before/ → /after/</code><br>
+            • <em>Elision:</em> <code>Elision happens in “...” (line X) when [sound] in [cluster /.../] disappears to avoid a complex consonant cluster: /before/ → /after/</code><br>
+            • <em>Linking:</em> <code>Linking ([C+V / linking /r/ / intrusive /j,w,r/]) happens in “...” (line X) when [sound 1] links with [sound 2] (by inserting /.../): /before/ → /after/</code>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Quá trình</th>
+                  <th>Phân loại &amp; Quy luật nhận diện nhanh trong đề</th>
+                  <th>Ví dụ chuẩn (Roach &amp; Slide 11)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. ASSIMILATION</strong><br><small>Đồng hóa</small></td>
+                  <td>
+                    <strong>A. Regressive of Place <em>(dễ tìm nhất)</em>:</strong><br>
+                    • <span class="ipa">/t/</span> → <span class="ipa">[p]</span> (môi), <span class="ipa">[t̪]</span> (răng), <span class="ipa">[k]</span> (ngạc mềm)<br>
+                    • <span class="ipa">/d/</span> → <span class="ipa">[b]</span> (môi), <span class="ipa">[d̪]</span> (răng), <span class="ipa">[g]</span> (ngạc mềm)<br>
+                    • <span class="ipa">/n/</span> → <span class="ipa">[m]</span> (môi), <span class="ipa">[n̪]</span> (răng), <span class="ipa">[ŋ]</span> (ngạc mềm)<br>
+                    • <span class="ipa">/s/ + /ʃ, j/ → /ʃ/</span> ; <span class="ipa">/z/ + /ʃ, j/ → /ʒ/</span>.<br>
+                    <em>(Trong từ: <code>in-</code> → impolite, illogical, irrelevant; cụm cố định bump, tenth, hunt, bank.)</em><br>
+                    <strong>B. Coalescent / Reciprocal:</strong><br>
+                    • <span class="ipa">/t/ + /j/ → /tʃ/</span> ; <span class="ipa">/ts/ + /j/ → /tʃ/</span><br>
+                    • <span class="ipa">/d/ + /j/ → /dʒ/</span> ; <span class="ipa">/dz/ + /j/ → /dʒ/</span><br>
+                    <strong>C. Manner:</strong> Regressive sang âm "dễ" hơn (Plosive → Nasal/Fricative); Progressive <span class="ipa">/ð/</span> sau tắc/mũi (<em>Slide 11 lưu ý kém phổ biến hơn răng hóa đơn thuần</em>).<br>
+                    <strong>D. Voicing:</strong> Regressive <strong>CHỈ 1 chiều</strong> Lenis + Fortis → mất thanh (<strong>CẤM</strong> Fortis + Lenis bị hữu thanh hóa!); Progressive trong từ: <code>-s/-'s</code> &amp; <code>-ed</code>.
+                  </td>
+                  <td>
+                    <em>that man, good boy, card game, ten girls, this shoe, those years</em><br><br>
+                    <em>not yet, could you, meet you, lets your, needs your</em><br><br>
+                    <em>good night /ɡʊn naɪt/, that side /ðæs saɪd/</em><br>
+                    <em>in the → ɪn̪n̪ə, get them → ɡet̪t̪əm</em><br><br>
+                    <em>have to /hæftə/, has to /hæstə/, used to /juːstə/, cheesecake</em><br>
+                    <em>Cấm sai: I like that black dog</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>2. ELISION</strong><br><small>Lược âm</small></td>
+                  <td>
+                    <strong>A. Tránh cụm phụ âm phức tạp (<span class="ipa">C1 [C2] C3</span>) <em>(dễ tìm nhất)</em>:</strong> Phụ âm tắc giữa (thường <span class="ipa">/t, d/</span>) biến mất.<br>
+                    <strong>B. Mất nguyên âm yếu <span class="ipa">/ə/</span>:</strong> Sau <span class="ipa">/p, t, k/</span> bật hơi; <span class="ipa">/ə/ + n,l,r</span> → syllabic C; giữa phụ âm trong từ đa âm tiết.<br>
+                    <strong>C. Mất <span class="ipa">/v/</span> trong <code>of</code> trước phụ âm</strong> (hoặc mất <span class="ipa">ə</span> còn <span class="ipa">v/f</span>).<br>
+                    <strong>D. Contractions ngữ pháp:</strong> <code>'d, 's, 'll, 've, n't, 're</code>.
+                  </td>
+                  <td>
+                    <em>acts, looked back, scripts, restless, exactly, windmill, hands, East side, blind man, first stop, next please, round the corner, old man, stand there, you and me</em><br><br>
+                    <em>potato, tomato, tonight, police, correct, every, evening, different, favorite, family, secretary, literature</em><br>
+                    <em>lots of them, waste of money</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>3. LINKING</strong><br><small>Nối âm</small></td>
+                  <td>
+                    <strong>A. <span class="ipa">C + V</span>:</strong> Phụ âm cuối nối nguyên âm đầu từ sau.<br>
+                    <strong>B. Linking <span class="ipa">/r/</span>:</strong> Chữ <code>r</code> cuối phát âm trước nguyên âm.<br>
+                    <strong>C. Intrusive <span class="ipa">/r/</span>:</strong> <span class="ipa">V1 (/ɑː, ɔː, ə, ɜː/) + /r/ + V2</span>.<br>
+                    <strong>D. Intrusive <span class="ipa">/j/</span>:</strong> <span class="ipa">V1 (/iː, aɪ, ɔɪ, eɪ/ &amp; /i/) + /j/ + V2</span>.<br>
+                    <strong>E. Intrusive <span class="ipa">/w/</span>:</strong> <span class="ipa">V1 (/uː, aʊ, əʊ/ &amp; /u/) + /w/ + V2</span>.
+                  </td>
+                  <td>
+                    <em>like‿it, put‿it‿on, all‿over</em><br>
+                    <em>here are, four eggs, her English</em><br>
+                    <em>Formula A, media event, idea of it</em><br>
+                    <em>be able, say it, may I, my own</em><br>
+                    <em>blue ink, go out, how old, you are</em>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>JUNCTURE</strong><br><small>(Bổ trợ CLO1)</small></td>
+                  <td>Ranh giới từ thay đổi hiện thực hóa allophone giúp phân biệt cặp nghe giống nhau.</td>
+                  <td><em>my turn</em> (<span class="ipa">tʰ</span>, <span class="ipa">aɪ</span> dài) ↔ <em>might earn</em> (<span class="ipa">t</span>, <span class="ipa">aɪ</span> ngắn); <em>might rain</em> ↔ <em>my train</em>; <em>tray lending</em> (clear l) ↔ <em>trail ending</em> (dark ɫ); <em>keep sticking</em> ↔ <em>keeps ticking</em></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== FILE 2: CONNECTED SPEECH EXERCISE (MIA & LEO) ==================== -->
+    <section class="doc-group" data-group="exercise">
+      <div class="section-divider" style="margin-top:30px;">
+        <span class="part-pill teal">FILE 2 · BÀI GIẢI THỰC HÀNH PART 3</span>
+        <h2>Bài Tập Connected Speech — Hội Thoại Mia &amp; Leo</h2>
+      </div>
+
+      <details class="card" id="ex-mia-leo" open>
+        <summary><span>Bài giải hoàn chỉnh 4 trường hợp (Đúng mẫu ví dụ 0 của đề)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="callout info">
+            <div class="callout-title">📌 Ví dụ mẫu (0) trong đề bài</div>
+            <code>0. Linking happens in “stories about” (line 4) when consonant /z/ links with vowel /ə/</code><br>
+            <span class="ipa">/ˈstɔːriz əˈbaʊt/ =&gt; /ˈstɔːrizəˈbaʊt/</span><br>
+            <small><em>Lưu ý:</em> Số dòng được đếm theo <strong>bản phiên âm (17 dòng)</strong> ở trang 2, khớp chính xác với <code>“stories about” (line 4)</code>.</small>
+          </div>
+
+          <div class="ans-box">
+            <div class="ans-head">1. Assimilation — Regressive assimilation of place (Đồng hóa lùi về vị trí cấu âm)</div>
+            <div class="ans-quote">
+              <strong>1.</strong> Assimilation (regressive assimilation of place) happens in <strong>“read books”</strong> (line 4) when the final alveolar plosive <span class="ipa">/d/</span> changes to the bilabial plosive <span class="ipa">/b/</span> under the influence of the following initial bilabial plosive <span class="ipa">/b/</span>.<br>
+              <span class="ipa">/riːd bʊks/</span> <strong>=&gt;</strong> <span class="ipa">/riːb bʊks/</span>
+            </div>
+            <div class="ans-note"><strong>Đối chiếu:</strong> Roach Ch. 14.2 &amp; Slide 11 — phụ âm cuối lợi <code>/d/</code> trước phụ âm đầu hai môi <code>/p, b, m/</code> đổi thành <code>[b]</code> (như <em>good boy, good book</em>), không biến mất mà giữ nguyên độ dài cụm 2 phụ âm.</div>
+          </div>
+
+          <div class="ans-box">
+            <div class="ans-head">2. Elision — Avoidance of complex consonant clusters (Lược âm tránh cụm phụ âm phức tạp)</div>
+            <div class="ans-quote">
+              <strong>2.</strong> Elision happens in <strong>“just two”</strong> (line 11) when the middle alveolar plosive <span class="ipa">/t/</span> in the consonant cluster <span class="ipa">/s-t-t/</span> disappears to avoid a complex consonant cluster.<br>
+              <span class="ipa">/ʤʌst tuː/</span> <strong>=&gt;</strong> <span class="ipa">/ʤʌs tuː/</span>
+            </div>
+            <div class="ans-note"><strong>Đối chiếu:</strong> Quy tắc <code>C1 [C2] C3</code> (Roach Ch. 14.3 &amp; Slide 11) — phụ âm tắc giữa bị lược bỏ (tương tự <em>first stop, East side</em>).</div>
+          </div>
+
+          <div class="ans-box">
+            <div class="ans-head">3. Linking — Intrusive /j/ (Nối âm chèn bán nguyên âm /j/)</div>
+            <div class="ans-quote">
+              <strong>3.</strong> Linking (intrusive <span class="ipa">/j/</span>) happens in <strong>“may I”</strong> (line 1) when vowel <span class="ipa">/eɪ/</span> is followed by vowel <span class="ipa">/aɪ/</span>, so the intrusive glide <span class="ipa">/j/</span> is inserted between them to link the two vowels smoothly.<br>
+              <span class="ipa">/meɪ aɪ/</span> <strong>=&gt;</strong> <span class="ipa">/meɪjaɪ/</span>
+            </div>
+            <div class="ans-note"><strong>Đối chiếu:</strong> Slide 11 — <code>V1 (/iː, aɪ, ɔɪ, eɪ/) + /j/ + V2</code> (như <em>say it</em>). Chọn Intrusive <code>/j/</code> để minh họa thêm 1 kiểu Linking khác với dạng <code>C + V</code> đã dùng ở ví dụ mẫu 0.</div>
+          </div>
+
+          <div class="ans-box">
+            <div class="ans-head">4. Assimilation (Tự chọn) — Coalescent / Reciprocal assimilation (Đồng hóa dung hợp hai chiều)</div>
+            <div class="ans-quote">
+              <strong>4.</strong> Assimilation (coalescent/reciprocal assimilation) happens in <strong>“meet you”</strong> (line 17) when the final alveolar plosive <span class="ipa">/t/</span> and the following initial palatal approximant <span class="ipa">/j/</span> mutually influence each other and combine into the post-alveolar affricate <span class="ipa">/tʃ/</span>.<br>
+              <span class="ipa">/miːt juː/</span> <strong>=&gt;</strong> <span class="ipa">/miːtʃuː/</span>
+            </div>
+            <div class="ans-note"><strong>Đối chiếu:</strong> Roach Ch. 14.2 &amp; Slide 11 — <code>/t/ + /j/ → /tʃ/</code> (như <em>not yet, Is that your dog?</em>).</div>
+          </div>
+        </div>
+      </details>
+
+      <details class="card" id="ex-transcript">
+        <summary><span>Bản phiên âm 17 dòng gốc của hội thoại Mia &amp; Leo (đã đánh số dòng &amp; tô cụm chọn)</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="transcript-box">
+            <div class="t-line"><span class="t-num">1</span><span>A: hɛˈləʊ! aɪm Mia. <span class="t-hl">meɪ aɪ</span> sɪt hɪə?</span></div>
+            <div class="t-line"><span class="t-num">2</span><span>B:: haɪ, Mia! aɪm ˈliːəʊ. jɛs, juː kæn sɪt hɪə.</span></div>
+            <div class="t-line"><span class="t-num">3</span><span>A: θæŋk juː! duː juː kʌm tuː ðɪs ˈkæfeɪ ˈɒfᵊn? biː: jɛs, aɪ kʌm hɪə tuː riːd ɔː rɪˈlæks.</span></div>
+            <div class="t-line"><span class="t-num">4</span><span>B: naɪs! duː juː laɪk tuː <span class="t-hl">riːd bʊks</span>? biː: jɛs, aɪ riːd <u>ˈstɔːriz əˈbaʊt</u> ədˈvɛnʧə.</span></div>
+            <div class="t-line"><span class="t-num">5</span><span>A: kuːl! wɒts ə bʊk juː laɪk?</span></div>
+            <div class="t-line"><span class="t-num">6</span><span>B:: aɪ laɪk ə bʊk əˈbaʊt ˈpaɪrəts ænd ðə siː.</span></div>
+            <div class="t-line"><span class="t-num">7</span><span>A: greɪt! duː juː drɪŋk ˈkɒfi hɪə?</span></div>
+            <div class="t-line"><span class="t-num">8</span><span>B: jɛs, aɪ drɪŋk blæk ˈkɒfi ˈɛvri taɪm.</span></div>
+            <div class="t-line"><span class="t-num">9</span><span>A: naɪs! duː juː laɪk tiː tuː?</span></div>
+            <div class="t-line"><span class="t-num">10</span><span>B: jɛs, bʌt aɪ laɪk ˈkɒfi mɔː.</span></div>
+            <div class="t-line"><span class="t-num">11</span><span>A: fʌn! duː juː lɪv nɪə ðɪs ˈkæfeɪ? biː: jɛs, aɪ lɪv <span class="t-hl">ʤʌst tuː</span> striːts əˈweɪ.</span></div>
+            <div class="t-line"><span class="t-num">12</span><span>B: kuːl! duː juː wɔːk hɪər ɔː draɪv? biː: aɪ wɔːk. ɪts naɪs tuː siː ðə triːz. eɪ: greɪt! duː juː ˈlɪsᵊn tuː</span></div>
+            <div class="t-line"><span class="t-num">13</span><span>ˈmjuːzɪk? biː: jɛs, aɪ ˈlɪsᵊn tuː sɒft ˈmjuːzɪk æt həʊm. eɪ: naɪs! wɒts ə sɒŋ juː laɪk? biː: aɪ laɪk ə</span></div>
+            <div class="t-line"><span class="t-num">14</span><span>sɒŋ əˈbaʊt lʌv ænd stɑːz.</span></div>
+            <div class="t-line"><span class="t-num">15</span><span>A: swiːt! duː juː hæv ˈɛni ˈhɒbiz?</span></div>
+            <div class="t-line"><span class="t-num">16</span><span>B: jɛs, aɪ laɪk ˈdrɔːɪŋ ænd ˈpleɪɪŋ geɪmz.</span></div>
+            <div class="t-line"><span class="t-num">17</span><span>A: naɪs tuː <span class="t-hl">miːt juː</span>, ˈliːəʊ! kæn wiː tɔːk əˈgɛn? biː: jɛs, Mia! kʌm bæk tuː ðə ˈkæfeɪ suːn!</span></div>
+          </div>
+          <p style="font-size:0.84rem;color:var(--muted);margin-top:8px;"><em>Ghi chú:</em> Dòng 12–14 xuống dòng tự động trong cùng một lượt thoại nên <code>“meet you”</code> ở <strong>line 17</strong> theo dòng hiển thị (lượt thoại số 15 theo đoạn). Nếu muốn tránh hoàn toàn sai khác cách đếm dòng, có thể thay câu 4 bằng <code>“about pirates” (line 6)</code> hoặc <code>“and the” (line 6)</code> ở bảng dưới.</p>
+        </div>
+      </details>
+
+      <details class="card" id="ex-alt" open>
+        <summary><span>Bảng các phương án thay thế nhanh trong cùng bài hội thoại</span><span class="chev">▸</span></summary>
+        <div class="card-body">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Quá trình</th>
+                  <th>Cụm từ &amp; Dòng (phiên âm)</th>
+                  <th>Biến đổi IPA</th>
+                  <th>Quy tắc áp dụng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Assimilation</strong> <small>(Place)</small></td>
+                  <td><code>“about pirates”</code> (line 6)</td>
+                  <td><span class="ipa">/əˈbaʊt ˈpaɪrəts/</span> =&gt; <span class="ipa">/əˈbaʊp ˈpaɪrəts/</span></td>
+                  <td><span class="ipa">/t/</span> lợi → <span class="ipa">/p/</span> hai môi trước <span class="ipa">/p/</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Elision</strong> <small>(C1 C2 C3)</small></td>
+                  <td><code>“and the”</code> (line 6)</td>
+                  <td><span class="ipa">/ænd ðə/</span> =&gt; <span class="ipa">/æn ðə/</span></td>
+                  <td>Lược <span class="ipa">/d/</span> giữa cụm <span class="ipa">/n-d-ð/</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Elision</strong> <small>(C1 C2 C3)</small></td>
+                  <td><code>“soft music”</code> (line 13)</td>
+                  <td><span class="ipa">/sɒft ˈmjuːzɪk/</span> =&gt; <span class="ipa">/sɒf ˈmjuːzɪk/</span></td>
+                  <td>Lược <span class="ipa">/t/</span> giữa cụm <span class="ipa">/f-t-m/</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Linking</strong> <small>(C + V)</small></td>
+                  <td><code>“but I”</code> (line 10)</td>
+                  <td><span class="ipa">/bʌt aɪ/</span> =&gt; <span class="ipa">/bʌtaɪ/</span></td>
+                  <td>Phụ âm <span class="ipa">/t/</span> nối nguyên âm <span class="ipa">/aɪ/</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+</div>
+
+<script>
+(function() {
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('btnTheme');
+  const toggleAllBtn = document.getElementById('btnToggleAll');
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+  const noMatch = document.getElementById('noMatch');
+  const cards = Array.from(document.querySelectorAll('details.card'));
+  const groups = Array.from(document.querySelectorAll('.doc-group'));
+  const tabBtns = Array.from(document.querySelectorAll('.tab-btn'));
+
+  // Theme persistence
+  const savedTheme = localStorage.getItem('phonetics_theme');
+  if (savedTheme === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️ Sáng';
+  }
+  themeBtn.addEventListener('click', () => {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('phonetics_theme', 'light');
+      themeBtn.textContent = '🌙 Tối';
+    } else {
+      root.setAttribute('data-theme', 'dark');
+      localStorage.setItem('phonetics_theme', 'dark');
+      themeBtn.textContent = '☀️ Sáng';
+    }
+  });
+
+  // Font size control
+  let fontSize = Number(localStorage.getItem('phonetics_fs')) || 15;
+  root.style.setProperty('--font-size', fontSize + 'px');
+  document.getElementById('btnFontUp').addEventListener('click', () => {
+    fontSize = Math.min(20, fontSize + 1);
+    root.style.setProperty('--font-size', fontSize + 'px');
+    localStorage.setItem('phonetics_fs', fontSize);
+  });
+  document.getElementById('btnFontDown').addEventListener('click', () => {
+    fontSize = Math.max(12, fontSize - 1);
+    root.style.setProperty('--font-size', fontSize + 'px');
+    localStorage.setItem('phonetics_fs', fontSize);
+  });
+
+  // Expand / collapse all
+  let allOpen = true;
+  toggleAllBtn.addEventListener('click', () => {
+    allOpen = !allOpen;
+    cards.forEach(c => { c.open = allOpen; });
+    toggleAllBtn.textContent = allOpen ? 'Thu gọn tất cả' : 'Mở tất cả';
+  });
+
+  // Tabs
+  let currentView = 'all';
+  function applyView(view) {
+    currentView = view;
+    tabBtns.forEach(b => b.classList.toggle('active', b.dataset.view === view));
+    groups.forEach(g => {
+      const show = view === 'all' || g.dataset.group === view;
+      g.classList.toggle('hidden-by-tab', !show);
+    });
+    runSearch();
+  }
+  tabBtns.forEach(b => b.addEventListener('click', () => applyView(b.dataset.view)));
+
+  // TOC click auto-switches tab & opens target card
+  document.querySelectorAll('.toc a, .mobile-toc a').forEach(a => {
+    a.addEventListener('click', () => {
+      const id = a.getAttribute('href').slice(1);
+      const target = document.getElementById(id);
+      if (!target) return;
+      const parentGroup = target.closest('.doc-group');
+      if (parentGroup && currentView !== 'all' && currentView !== parentGroup.dataset.group) {
+        applyView('all');
+      }
+      if (target.tagName === 'DETAILS') target.open = true;
+    });
+  });
+
+  // Search filter
+  function runSearch() {
+    const q = searchInput.value.trim().toLowerCase();
+    searchClear.style.display = q ? 'block' : 'none';
+    let visibleCount = 0;
+    cards.forEach(card => {
+      const parentHidden = card.closest('.doc-group').classList.contains('hidden-by-tab');
+      if (parentHidden) {
+        card.classList.remove('hidden-by-search');
+        return;
+      }
+      if (!q) {
+        card.classList.remove('hidden-by-search');
+        visibleCount++;
+      } else {
+        const hit = card.textContent.toLowerCase().includes(q);
+        card.classList.toggle('hidden-by-search', !hit);
+        if (hit) {
+          card.open = true;
+          visibleCount++;
+        }
+      }
+    });
+    noMatch.style.display = (q && visibleCount === 0) ? 'block' : 'none';
+  }
+  searchInput.addEventListener('input', runSearch);
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    runSearch();
+    searchInput.focus();
+  });
+})();
+</script>
+</body>
+</html>
