@@ -269,9 +269,7 @@
   <div class="wrap top-row">
     <h1>Khảo sát Lịch Tết &amp; Học Online</h1>
     <div class="actions">
-      <button type="button" class="btn primary" onclick="openQrModal()">📱 Mã QR</button>
       <button type="button" class="btn" onclick="openStatsModal()">📊 Thống kê (<span id="localCount">0</span>)</button>
-      <button type="button" class="btn" onclick="openSetupModal()">⚙️ Google Sheets</button>
     </div>
   </div>
 </header>
@@ -284,7 +282,6 @@
       Nhằm tổng hợp thực trạng khó khăn khi đặt vé xe về quê theo lịch nghỉ dự kiến <strong>30/1</strong> và lấy ý kiến về phương án
       <strong>vẫn học bình thường đúng tiến độ nhưng chuyển sang hình thức Online 1–2 tuần trước Tết</strong> để làm cơ sở gửi thầy và nhà trường.
     </p>
-    <p class="muted-note" id="storageModeNote"></p>
   </div>
 
   <div id="formAlert" class="alert"></div>
@@ -507,13 +504,6 @@
   }
 
   function updateStorageNote() {
-    const note = document.getElementById("storageModeNote");
-    const url = getWebhookUrl();
-    if (url) {
-      note.innerHTML = "✅ Đang kết nối <strong>Google Sheets</strong> — phản hồi sẽ được gửi trực tuyến.";
-    } else {
-      note.innerHTML = "ℹ️ Chế độ lưu nội bộ (trình duyệt). Bấm <strong>⚙️ Google Sheets</strong> ở trên nếu muốn gom phản hồi từ nhiều điện thoại.";
-    }
     document.getElementById("localCount").textContent = getLocalResponses().length;
   }
 
@@ -606,7 +596,7 @@
         showAlert("err", "Không thể gửi tới Google Sheets lúc này, dữ liệu đã được lưu tạm trên máy.");
       }
     } else {
-      showAlert("ok", "<strong>Đã ghi nhận phản hồi!</strong> (Lưu trên trình duyệt hiện tại). Nếu dùng cho cả lớp, hãy kết nối Google Sheets ở góc trên.");
+      showAlert("ok", "<strong>Đã ghi nhận phản hồi!</strong> Cảm ơn bạn đã tham gia khảo sát.");
       form.reset();
       document.getElementById("issueOtherText").classList.remove("show");
       document.getElementById("durOtherText").classList.remove("show");
