@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khảo sát Lịch nghỉ Tết (30/1) & Đề xuất học Online</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --ok: #16a34a;
+    --ok-soft: #f0fdf4;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --err: #dc2626;
+    --err-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  .top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  h1 { font-size: 1.1rem; margin: 0; }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .btn.primary:hover { background: var(--primary-hover); color: #fff; }
+  .btn.ok {
+    background: var(--ok);
+    color: #fff;
+    border-color: var(--ok);
+  }
+  main { padding: 20px 16px 48px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  }
+  .banner {
+    border-top: 5px solid var(--primary);
+  }
+  .banner h2 { margin: 0 0 8px; font-size: 1.35rem; }
+  .banner p { margin: 0 0 10px; color: var(--muted); font-size: 0.94rem; }
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+  .q-title {
+    font-weight: 600;
+    margin: 0 0 12px;
+    font-size: 0.98rem;
+  }
+  .req { color: var(--err); margin-left: 3px; }
+  .input-text, textarea, select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.15s;
+  }
+  .input-text:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .opt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.15s;
+    font-size: 0.94rem;
+  }
+  .opt-item:hover { background: var(--primary-soft); border-color: #bfdbfe; }
+  .opt-item input { margin-top: 3px; accent-color: var(--primary); }
+  .other-input {
+    margin-top: 8px;
+    display: none;
+  }
+  .other-input.show { display: block; }
+  .submit-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .btn-lg {
+    padding: 11px 24px;
+    font-size: 0.98rem;
+    font-weight: 600;
+  }
+  .alert {
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .alert.show { display: block; }
+  .alert.ok { background: var(--ok-soft); color: #166534; border: 1px solid #bbf7d0; }
+  .alert.err { background: var(--err-soft); color: #991b1b; border: 1px solid #fecaca; }
+  .alert.warn { background: var(--warn-soft); color: #92400e; border: 1px solid #fde68a; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .modal-head h3 { margin: 0; font-size: 1.08rem; }
+  .close-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: var(--muted);
+    padding: 2px 6px;
+  }
+  .qr-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    background: #fff;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    margin: 12px 0;
+  }
+  #qrContainer img, #qrContainer canvas {
+    display: block;
+    max-width: 240px;
+    height: auto;
+  }
+  .muted-note { color: var(--muted); font-size: 0.84rem; }
+  pre.code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    overflow-x: auto;
+    line-height: 1.45;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .stat-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .stat-num { font-size: 1.35rem; font-weight: 700; color: var(--primary); }
+  .stat-lbl { font-size: 0.8rem; color: var(--muted); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-top: 8px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  th { background: var(--bg); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top-row">
+    <h1>Khảo sát Lịch Tết &amp; Học Online</h1>
+    <div class="actions">
+      <button type="button" class="btn primary" onclick="openQrModal()">📱 Mã QR</button>
+      <button type="button" class="btn" onclick="openStatsModal()">📊 Thống kê (<span id="localCount">0</span>)</button>
+      <button type="button" class="btn" onclick="openSetupModal()">⚙️ Google Sheets</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card banner">
+    <span class="badge">Khảo sát ý kiến sinh viên • PTIT HCM</span>
+    <h2>Khảo sát tình hình đặt vé về quê dịp Tết (lịch dự kiến 30/1) &amp; Đề xuất học Online</h2>
+    <p>
+      Nhằm tổng hợp thực trạng khó khăn khi đặt vé xe về quê theo lịch nghỉ dự kiến <strong>30/1</strong> và lấy ý kiến về phương án
+      <strong>vẫn học bình thường đúng tiến độ nhưng chuyển sang hình thức Online 1–2 tuần trước Tết</strong> để làm cơ sở gửi thầy và nhà trường.
+    </p>
+    <p class="muted-note" id="storageModeNote"></p>
+  </div>
+
+  <div id="formAlert" class="alert"></div>
+
+  <form id="surveyForm">
+    <!-- Câu 1 -->
+    <div class="card">
+      <p class="q-title">1. Họ và tên <span class="req">*</span></p>
+      <input type="text" class="input-text" name="fullName" placeholder="VD: Nguyễn Văn A" required />
+    </div>
+
+    <!-- Câu 2 -->
+    <div class="card">
+      <p class="q-title">2. Mã số sinh viên (MSSV) / Lớp <span class="req">*</span></p>
+      <input type="text" class="input-text" name="studentId" placeholder="VD: 25110123 - K25-CNTT5" required />
+    </div>
+
+    <!-- Câu 3 -->
+    <div class="card">
+      <p class="q-title">3. Quê quán / Tỉnh thành bạn cần di chuyển về dịp Tết <span class="req">*</span></p>
+      <input type="text" class="input-text" name="hometown" placeholder="VD: Nghệ An, Bình Định, Cần Thơ..." required />
+    </div>
+
+    <!-- Câu 4 -->
+    <div class="card">
+      <p class="q-title">4. Phương tiện bạn dự định dùng để về quê <span class="req">*</span></p>
+      <div class="opt-list">
+        <label class="opt-item"><input type="radio" name="transport" value="Xe khách / Xe giường nằm" required /> Xe khách / Xe giường nằm</label>
+        <label class="opt-item"><input type="radio" name="transport" value="Tàu hỏa" /> Tàu hỏa</label>
+        <label class="opt-item"><input type="radio" name="transport" value="Máy bay" /> Máy bay</label>
+        <label class="opt-item"><input type="radio" name="transport" value="Xe máy / Phương tiện cá nhân" /> Xe máy / Phương tiện cá nhân</label>
+        <label class="opt-item"><input type="radio" name="transport" value="Nhà gần trường / Không về quê xa" /> Nhà gần trường / Không về quê xa</label>
+      </div>
+    </div>
+
+    <!-- Câu 5 -->
+    <div class="card">
+      <p class="q-title">5. Hiện tại bạn đã đặt được vé về quê cho lịch nghỉ dự kiến từ 30/1 chưa? <span class="req">*</span></p>
+      <div class="opt-list">
+        <label class="opt-item"><input type="radio" name="ticketStatus" value="Chưa đặt được vì nhà xe/hãng đã hết vé" required /> Chưa đặt được vì nhà xe/hãng đã hết vé hoặc hết chuyến phù hợp</label>
+        <label class="opt-item"><input type="radio" name="ticketStatus" value="Chưa đặt được vì giá vé quá cao / chưa chốt lịch" /> Chưa đặt được vì giá vé quá cao / chưa chốt được lịch</label>
+        <label class="opt-item"><input type="radio" name="ticketStatus" value="Đã đặt được vé đúng lịch" /> Đã đặt được vé đúng lịch</label>
+        <label class="opt-item"><input type="radio" name="ticketStatus" value="Không cần đặt vé (xe cá nhân / nhà gần)" /> Không cần đặt vé (xe cá nhân / nhà gần)</label>
+      </div>
+    </div>
+
+    <!-- Câu 6 -->
+    <div class="card">
+      <p class="q-title">6. Nếu gặp khó khăn khi đặt vé, cụ thể bạn đang gặp vấn đề gì? (Có thể chọn nhiều)</p>
+      <div class="opt-list">
+        <label class="opt-item"><input type="checkbox" name="issues" value="Nhà xe quen đã khóa sổ / hết vé cận 30/1" /> Nhà xe quen đã khóa sổ / hết vé giai đoạn cận 30/1</label>
+        <label class="opt-item"><input type="checkbox" name="issues" value="Chỉ còn vé giờ xấu / phải nối chuyến bất tiện" /> Chỉ còn vé giờ xấu / phải nối chuyến bất tiện</label>
+        <label class="opt-item"><input type="checkbox" name="issues" value="Giá vé tăng đột biến" /> Giá vé tăng đột biến</label>
+        <label class="opt-item"><input type="checkbox" name="issues" value="Khác" id="issueOtherChk" onchange="toggleOther('issueOtherChk', 'issueOtherText')" /> Khác</label>
+      </div>
+      <input type="text" id="issueOtherText" class="input-text other-input" placeholder="Nhập khó khăn khác của bạn..." />
+    </div>
+
+    <!-- Câu 7 -->
+    <div class="card">
+      <p class="q-title">7. Bạn có đồng ý với đề xuất: vẫn học đúng lịch (không nghỉ sớm), nhưng chuyển từ Offline sang Online trước Tết để sinh viên kịp về quê không? <span class="req">*</span></p>
+      <div class="opt-list">
+        <label class="opt-item"><input type="radio" name="agreeOnline" value="Hoàn toàn đồng ý" required /> Hoàn toàn đồng ý</label>
+        <label class="opt-item"><input type="radio" name="agreeOnline" value="Đồng ý (trừ môn thực hành nếu bắt buộc)" /> Đồng ý (tùy chỉnh linh hoạt nếu có môn thực hành bắt buộc)</label>
+        <label class="opt-item"><input type="radio" name="agreeOnline" value="Không đồng ý (giữ nguyên Offline)" /> Không đồng ý (giữ nguyên học Offline)</label>
+      </div>
+    </div>
+
+    <!-- Câu 8 -->
+    <div class="card">
+      <p class="q-title">8. Nếu chuyển sang học Online, thời lượng trước lịch nghỉ 30/1 nào là phù hợp nhất? <span class="req">*</span></p>
+      <div class="opt-list">
+        <label class="opt-item"><input type="radio" name="duration" value="1 tuần trước Tết" required /> 1 tuần trước Tết</label>
+        <label class="opt-item"><input type="radio" name="duration" value="2 tuần trước Tết" /> 2 tuần trước Tết</label>
+        <label class="opt-item"><input type="radio" name="duration" value="Khác" id="durOtherRad" /> Khác</label>
+      </div>
+      <input type="text" id="durOtherText" class="input-text other-input" placeholder="Nhập khoảng thời gian đề xuất..." />
+    </div>
+
+    <!-- Câu 9 -->
+    <div class="card">
+      <p class="q-title">9. Bạn có cam kết tham gia học tập đầy đủ, đúng giờ và đảm bảo kết nối mạng khi học Online từ quê không? <span class="req">*</span></p>
+      <div class="opt-list">
+        <label class="opt-item"><input type="radio" name="commitment" value="Có, cam kết tham gia đầy đủ" required /> Có, cam kết tham gia đầy đủ</label>
+        <label class="opt-item"><input type="radio" name="commitment" value="Có thể hơi chập chờn mạng nhưng vẫn cố gắng đảm bảo" /> Có thể gặp chút khó khăn về mạng nhưng vẫn cố gắng đảm bảo</label>
+      </div>
+    </div>
+
+    <!-- Câu 10 -->
+    <div class="card">
+      <p class="q-title">10. Ý kiến / Đề xuất thêm (nếu có)</p>
+      <textarea name="note" rows="3" placeholder="Chia sẻ thêm nguyện vọng hoặc hoàn cảnh của bạn để thầy và nhà trường nắm thông tin..."></textarea>
+    </div>
+
+    <div class="submit-row">
+      <button type="submit" class="btn primary btn-lg" id="submitBtn">Gửi khảo sát</button>
+      <button type="button" class="btn" onclick="document.getElementById('surveyForm').reset()">Xóa form</button>
+    </div>
+  </form>
+</main>
+
+<!-- Modal Mã QR -->
+<div class="modal-backdrop" id="qrModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📱 Mã QR điền Form Khảo Sát</h3>
+      <button class="close-btn" onclick="closeModal('qrModal')">&times;</button>
+    </div>
+    <p class="muted-note">
+      Đưa mã QR này vào group lớp để các bạn quét bằng điện thoại và điền form trực tiếp.
+    </p>
+    <div id="fileProtoWarn" class="alert warn" style="margin-top:10px;">
+      Bạn đang mở file trực tiếp trên máy (<code>file://</code>). Để bạn bè quét QR vào được từ điện thoại, hãy upload file này lên
+      <strong>GitHub Pages / Vercel</strong> (hoặc mở qua link web công khai) rồi dán link vào ô bên dưới để tạo QR chuẩn!
+    </div>
+    <label style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:6px;">Link tạo mã QR:</label>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <input type="url" id="qrUrlInput" class="input-text" placeholder="https://..." />
+      <button type="button" class="btn primary" onclick="renderQR()">Tạo QR</button>
+    </div>
+    <div class="qr-box">
+      <div id="qrContainer"></div>
+      <div class="muted-note" id="qrCaption" style="margin-top:8px;word-break:break-all;text-align:center;"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;">
+      <button type="button" class="btn ok" onclick="downloadQR()">⬇️ Tải ảnh QR (.png)</button>
+      <button type="button" class="btn" onclick="copyShareLink()">🔗 Copy link</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Thống kê -->
+<div class="modal-backdrop" id="statsModal">
+  <div class="modal" style="max-width:720px;">
+    <div class="modal-head">
+      <h3>📊 Thống kê phản hồi (Lưu trên trình duyệt này)</h3>
+      <button class="close-btn" onclick="closeModal('statsModal')">&times;</button>
+    </div>
+    <div class="stat-grid" id="statSummary"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+      <button type="button" class="btn ok" onclick="exportCSV()">⬇️ Xuất Excel / CSV</button>
+      <button type="button" class="btn" onclick="clearLocalResponses()" style="color:var(--err);">🗑️ Xóa dữ liệu local</button>
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="statTable">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Họ tên</th>
+            <th>MSSV/Lớp</th>
+            <th>Quê quán</th>
+            <th>Tình trạng vé</th>
+            <th>Đồng ý Online?</th>
+            <th>Thời lượng</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Kết nối Google Sheets -->
+<div class="modal-backdrop" id="setupModal">
+  <div class="modal" style="max-width:640px;">
+    <div class="modal-head">
+      <h3>⚙️ Kết nối Google Sheets (Nhận bài từ nhiều điện thoại)</h3>
+      <button class="close-btn" onclick="closeModal('setupModal')">&times;</button>
+    </div>
+    <p class="muted-note">
+      Để tất cả sinh viên quét QR từ điện thoại khác nhau đều đổ dữ liệu về chung 1 bảng Google Sheets của bạn:
+    </p>
+    <ol style="font-size:0.88rem;padding-left:18px;">
+      <li>Tạo 1 Google Sheet mới → chọn <strong>Tiện ích mở rộng (Extensions) → Apps Script</strong>.</li>
+      <li>Dán đoạn code bên dưới vào, bấm <strong>Triển khai (Deploy) → Tùy chọn triển khai mới → Ứng dụng web (Web app)</strong> (Quyền truy cập: <em>Bất kỳ ai / Anyone</em>).</li>
+      <li>Copy đường link Web App (dạng <code>https://script.google.com/macros/s/.../exec</code>) dán vào ô dưới đây hoặc gắn vào biến <code>GAS_WEBHOOK_URL</code> trong file HTML.</li>
+    </ol>
+    <div style="display:flex;gap:8px;margin:10px 0;">
+      <input type="url" id="webhookInput" class="input-text" placeholder="Dán link Google Apps Script Web App..." />
+      <button type="button" class="btn primary" onclick="saveWebhook()">Lưu</button>
+    </div>
+    <p class="muted-note" id="webhookSavedMsg"></p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+      <strong style="font-size:0.86rem;">Code Google Apps Script mẫu:</strong>
+      <button type="button" class="btn" onclick="copyGasCode()">📋 Copy code</button>
+    </div>
+    <pre class="code-block" id="gasCodeBlock">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow([
+      "Thời gian", "Họ tên", "MSSV / Lớp", "Quê quán",
+      "Phương tiện", "Tình trạng vé", "Khó khăn",
+      "Đồng ý Online", "Thời lượng", "Cam kết", "Ghi chú"
+    ]);
+  }
+  sheet.appendRow([
+    new Date(), data.fullName, data.studentId, data.hometown,
+    data.transport, data.ticketStatus, data.issues,
+    data.agreeOnline, data.duration, data.commitment, data.note
+  ]);
+  return ContentService
+    .createTextOutput(JSON.stringify({ status: "ok" }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+  </div>
+</div>
+
+<!-- Thư viện tạo QR nhẹ (client-side) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+  // Nếu bạn đã triển khai Google Apps Script, có thể dán cứng URL vào đây để mọi người quét QR đều tự gửi về Sheet:
+  const DEFAULT_GAS_WEBHOOK_URL = "";
+  const STORAGE_KEY = "tet_survey_responses_v1";
+  const WEBHOOK_KEY = "tet_survey_gas_webhook_v1";
+
+  function getWebhookUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("webhook") || localStorage.getItem(WEBHOOK_KEY) || DEFAULT_GAS_WEBHOOK_URL;
+  }
+
+  function updateStorageNote() {
+    const note = document.getElementById("storageModeNote");
+    const url = getWebhookUrl();
+    if (url) {
+      note.innerHTML = "✅ Đang kết nối <strong>Google Sheets</strong> — phản hồi sẽ được gửi trực tuyến.";
+    } else {
+      note.innerHTML = "ℹ️ Chế độ lưu nội bộ (trình duyệt). Bấm <strong>⚙️ Google Sheets</strong> ở trên nếu muốn gom phản hồi từ nhiều điện thoại.";
+    }
+    document.getElementById("localCount").textContent = getLocalResponses().length;
+  }
+
+  function getLocalResponses() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function toggleOther(triggerId, inputId) {
+    const chk = document.getElementById(triggerId);
+    const inp = document.getElementById(inputId);
+    inp.classList.toggle("show", chk.checked);
+    if (!chk.checked) inp.value = "";
+  }
+
+  document.querySelectorAll('input[name="duration"]').forEach(r => {
+    r.addEventListener("change", () => {
+      const show = document.getElementById("durOtherRad").checked;
+      const inp = document.getElementById("durOtherText");
+      inp.classList.toggle("show", show);
+      if (!show) inp.value = "";
+    });
+  });
+
+  function showAlert(type, msg) {
+    const box = document.getElementById("formAlert");
+    box.className = "alert show " + type;
+    box.innerHTML = msg;
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  document.getElementById("surveyForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById("submitBtn");
+
+    const issues = Array.from(form.querySelectorAll('input[name="issues"]:checked')).map(el => {
+      if (el.value === "Khác") {
+        const txt = document.getElementById("issueOtherText").value.trim();
+        return txt ? "Khác: " + txt : "Khác";
+      }
+      return el.value;
+    });
+
+    let duration = form.duration.value;
+    if (duration === "Khác") {
+      const txt = document.getElementById("durOtherText").value.trim();
+      duration = txt ? "Khác: " + txt : "Khác";
+    }
+
+    const payload = {
+      timestamp: new Date().toLocaleString("vi-VN"),
+      fullName: form.fullName.value.trim(),
+      studentId: form.studentId.value.trim(),
+      hometown: form.hometown.value.trim(),
+      transport: form.transport.value,
+      ticketStatus: form.ticketStatus.value,
+      issues: issues.join("; ") || "Không có",
+      agreeOnline: form.agreeOnline.value,
+      duration: duration,
+      commitment: form.commitment.value,
+      note: form.note.value.trim()
+    };
+
+    btn.disabled = true;
+    btn.textContent = "Đang gửi...";
+
+    // Luôn lưu bản sao vào localStorage
+    const list = getLocalResponses();
+    list.push(payload);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+
+    const webhook = getWebhookUrl();
+    if (webhook) {
+      try {
+        await fetch(webhook, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        showAlert("ok", "<strong>Gửi thành công!</strong> Cảm ơn bạn đã đóng góp ý kiến khảo sát.");
+        form.reset();
+        document.getElementById("issueOtherText").classList.remove("show");
+        document.getElementById("durOtherText").classList.remove("show");
+      } catch (err) {
+        showAlert("err", "Không thể gửi tới Google Sheets lúc này, dữ liệu đã được lưu tạm trên máy.");
+      }
+    } else {
+      showAlert("ok", "<strong>Đã ghi nhận phản hồi!</strong> (Lưu trên trình duyệt hiện tại). Nếu dùng cho cả lớp, hãy kết nối Google Sheets ở góc trên.");
+      form.reset();
+      document.getElementById("issueOtherText").classList.remove("show");
+      document.getElementById("durOtherText").classList.remove("show");
+    }
+
+    btn.disabled = false;
+    btn.textContent = "Gửi khảo sát";
+    updateStorageNote();
+  });
+
+  // --- QR Code ---
+  function openQrModal() {
+    const isFile = window.location.protocol === "file:";
+    document.getElementById("fileProtoWarn").classList.toggle("show", isFile);
+    const input = document.getElementById("qrUrlInput");
+    if (!input.value) {
+      const wh = getWebhookUrl();
+      let target = window.location.href;
+      if (wh && !target.includes("webhook=")) {
+        const sep = target.includes("?") ? "&" : "?";
+        target += sep + "webhook=" + encodeURIComponent(wh);
+      }
+      input.value = target;
+    }
+    document.getElementById("qrModal").classList.add("open");
+    renderQR();
+  }
+
+  function renderQR() {
+    const url = document.getElementById("qrUrlInput").value.trim() || window.location.href;
+    const container = document.getElementById("qrContainer");
+    container.innerHTML = "";
+    document.getElementById("qrCaption").textContent = url;
+
+    if (typeof QRCode !== "undefined") {
+      new QRCode(container, {
+        text: url,
+        width: 240,
+        height: 240,
+        colorDark: "#0f172a",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    } else {
+      // Fallback API nếu không load được CDN
+      const img = document.createElement("img");
+      img.alt = "QR Code";
+      img.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=" + encodeURIComponent(url);
+      container.appendChild(img);
+    }
+  }
+
+  function downloadQR() {
+    const canvas = document.querySelector("#qrContainer canvas");
+    const img = document.querySelector("#qrContainer img");
+    const link = document.createElement("a");
+    link.download = "qr-khao-sat-lich-tet.png";
+    if (canvas) {
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    } else if (img && img.src) {
+      link.href = img.src;
+      link.target = "_blank";
+      link.click();
+    }
+  }
+
+  function copyShareLink() {
+    const url = document.getElementById("qrUrlInput").value.trim();
+    navigator.clipboard.writeText(url).then(() => {
+      alert("Đã copy link khảo sát!");
+    });
+  }
+
+  // --- Stats ---
+  function openStatsModal() {
+    const list = getLocalResponses();
+    const total = list.length;
+    const agreeCount = list.filter(x => x.agreeOnline && x.agreeOnline.startsWith("Hoàn toàn")).length +
+                       list.filter(x => x.agreeOnline && x.agreeOnline.startsWith("Đồng ý")).length;
+    const noTicket = list.filter(x => x.ticketStatus && x.ticketStatus.startsWith("Chưa đặt được")).length;
+
+    document.getElementById("statSummary").innerHTML = `
+      <div class="stat-box"><div class="stat-num">${total}</div><div class="stat-lbl">Tổng lượt điền</div></div>
+      <div class="stat-box"><div class="stat-num">${total ? Math.round((noTicket / total) * 100) : 0}%</div><div class="stat-lbl">Chưa đặt được vé</div></div>
+      <div class="stat-box"><div class="stat-num">${total ? Math.round((agreeCount / total) * 100) : 0}%</div><div class="stat-lbl">Đồng ý học Online</div></div>
+    `;
+
+    const tbody = document.querySelector("#statTable tbody");
+    tbody.innerHTML = list.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${escapeHtml(r.fullName)}</td>
+        <td>${escapeHtml(r.studentId)}</td>
+        <td>${escapeHtml(r.hometown)}</td>
+        <td>${escapeHtml(r.ticketStatus)}</td>
+        <td>${escapeHtml(r.agreeOnline)}</td>
+        <td>${escapeHtml(r.duration)}</td>
+      </tr>
+    `).join("") || '<tr><td colspan="7" style="text-align:center;color:var(--muted);">Chưa có dữ liệu trên trình duyệt này.</td></tr>';
+
+    document.getElementById("statsModal").classList.add("open");
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  }
+
+  function exportCSV() {
+    const list = getLocalResponses();
+    if (!list.length) return alert("Chưa có dữ liệu để xuất.");
+    const headers = ["Thời gian", "Họ tên", "MSSV/Lớp", "Quê quán", "Phương tiện", "Tình trạng vé", "Khó khăn", "Đồng ý Online", "Thời lượng", "Cam kết", "Ghi chú"];
+    const rows = list.map(r => [
+      r.timestamp, r.fullName, r.studentId, r.hometown, r.transport,
+      r.ticketStatus, r.issues, r.agreeOnline, r.duration, r.commitment, r.note
+    ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+    const csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "ket-qua-khao-sat-lich-tet.csv";
+    a.click();
+  }
+
+  function clearLocalResponses() {
+    if (confirm("Xóa toàn bộ dữ liệu khảo sát lưu trên trình duyệt này?")) {
+      localStorage.removeItem(STORAGE_KEY);
+      updateStorageNote();
+      openStatsModal();
+    }
+  }
+
+  // --- Setup Google Sheets ---
+  function openSetupModal() {
+    document.getElementById("webhookInput").value = localStorage.getItem(WEBHOOK_KEY) || DEFAULT_GAS_WEBHOOK_URL;
+    document.getElementById("webhookSavedMsg").textContent = "";
+    document.getElementById("setupModal").classList.add("open");
+  }
+
+  function saveWebhook() {
+    const val = document.getElementById("webhookInput").value.trim();
+    if (val) localStorage.setItem(WEBHOOK_KEY, val);
+    else localStorage.removeItem(WEBHOOK_KEY);
+    document.getElementById("webhookSavedMsg").textContent = val ? "✅ Đã lưu link kết nối Google Sheets!" : "Đã xóa link kết nối.";
+    updateStorageNote();
+  }
+
+  function copyGasCode() {
+    const code = document.getElementById("gasCodeBlock").textContent;
+    navigator.clipboard.writeText(code).then(() => alert("Đã copy code Google Apps Script!"));
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  document.querySelectorAll(".modal-backdrop").forEach(m => {
+    m.addEventListener("click", (e) => {
+      if (e.target === m) m.classList.remove("open");
+    });
+  });
+
+  updateStorageNote();
+</script>
+</body>
+</html>
